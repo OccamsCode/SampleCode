@@ -38,6 +38,7 @@ actor PlistStore<T: Codable>: Store where T: Equatable {
             encoder.outputFormat = .binary
             let data = try encoder.encode(value)
             try data.write(to: url, options: [.atomic])
+            saved = value
         } catch {
             print("Error saving to file \(url.lastPathComponent) - \(error.localizedDescription)")
         }
