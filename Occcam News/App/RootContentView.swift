@@ -7,10 +7,16 @@
 
 import SwiftUI
 
+private enum RootTab {
+    case headlines, search, saved
+}
+
 struct RootContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @StateObject var bookmarks = ArticleBookmarkObservable(PlistStore("bookmarks"))
     @AppStorage("menu_item_selection") var selectedMenuItem: MenuItem.ID?
+    @State private var selection = RootTab.headlines // Tracks selected tab
+
     private let repository = NewsRepository()
     var body: some View {
         switch horizontalSizeClass {
@@ -27,7 +33,7 @@ struct RootContentView: View {
                 }
             }
         default:
-            TabContentView {
+            TabView(selection: $selection) {
                 headlinesTab
                 searchTab
                 bookmarkTab
@@ -58,12 +64,6 @@ private extension RootContentView {
 }
 
 private extension RootContentView {
-    private var headlinesTab: some View {
-        return NavigationView {
-            topHeadlinesView(currentCategory)
-        }
-        .tabItem { Label("News", systemImage: "newspaper") }
-    }
 
     private var currentCategory: NewsCategory {
         switch MenuItem(selectedMenuItem) {
@@ -74,11 +74,23 @@ private extension RootContentView {
         }
     }
 
+    private var headlinesTab: some View {
+        return NavigationView {
+            topHeadlinesView(currentCategory)
+        }
+        .tabItem {
+            Image(systemName: selection == .headlines ? "newspaper.fill" : "newspaper")
+            Text("News")
+        }
+        .tag(RootTab.headlines)
+    }
+
     private var searchTab: some View {
         return NavigationView {
             searchView
         }
         .tabItem { Label("Search", systemImage: "magnifyingglass") }
+        .tag(RootTab.search)
     }
 
     private var bookmarkTab: some View {
@@ -86,5 +98,6 @@ private extension RootContentView {
             bookmarkView
         }
         .tabItem {  Label("Saved", systemImage: "bookmark") }
+        .tag(RootTab.saved)
     }
 }
