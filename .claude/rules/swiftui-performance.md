@@ -54,8 +54,12 @@ Based on "The SwiftUI Mindset" by Natalia Panferova: https://www.youtube.com/wat
   reappears, so skip the load if the data is already there.
 - `@StateObject` creates its model once, but `@State` builds its default value on every `init` and
   discards the extras. When moving to `@Observable`, make the model's `init` cheap first.
-- Don't sort, filter, decode or create formatters in `body`. Do it when the data changes, and use
-  `Text(date, format:)` or `.formatted()` for text.
+- Don't sort, filter or decode in `body`. Do it when the data changes.
+- Don't create formatters in `body` or for each view. In new text, use `Text(date, format:)` or
+  `.formatted()`. When refactoring, keep the existing formatter and share it as a
+  `private static let`, as `ArticleRowView` does, unless you've checked the output is identical.
+  For example, `RelativeDateTimeFormatter` shows 2 h 50 min as "2 hours ago", but the `.relative`
+  format style rounds it to "3 hours ago".
 
 ## 5. Keep identity stable
 
