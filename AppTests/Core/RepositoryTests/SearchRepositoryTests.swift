@@ -6,15 +6,16 @@
 //
 
 import XCTest
+@testable import Poppify
 @testable import Occcam_News
 
 final class SearchRepositoryTests: XCTestCase {
 
     var sut: SearchNewsRepository!
-    private var client: MockClient<RemoteHeadlines>!
+    private var client: MockClient!
 
     override func setUp() {
-        client = MockClient<RemoteHeadlines>()
+        client = MockClient()
         let repo = NewsRepository()
         repo.client = client
         sut = repo
@@ -25,31 +26,55 @@ final class SearchRepositoryTests: XCTestCase {
         sut = nil
     }
 
-    func test_ClientReturnsError_RepositoryReturnsError() async throws {
+    func test_ClientThrowsError_RepositoryThrowsError() async {
 
-        client.returnValue = nil
+        client.error = MockError.err
 
-        let result = try await sut.search(for: "Tesla")
+        do {
+            _ = try await sut.search(for: "Tesla")
+            XCTFail("Expected an error to be thrown")
+        } catch {
+            guard case MockError.err = error else {
+                return XCTFail("Unexpected error: \(error)")
+            }
+        }
+    }
 
-        XCTAssertEqual(result, .failure(.invalidData))
+    func test_ClientReturnsUnauthorised_RepositoryThrowsStatusCode() async {
+
+        client.statusCode = 401
+
+        do {
+            _ = try await sut.search(for: "Tesla")
+            XCTFail("Expected an error to be thrown")
+        } catch {
+            guard case RequestError.unhandledStatusCode(401) = error else {
+                return XCTFail("Unexpected error: \(error)")
+            }
+        }
+    }
+
+    func test_ClientReturnsInvalidData_RepositoryThrowsDecodeError() async {
+
+        client.data = Data("invalid".utf8)
+
+        do {
+            _ = try await sut.search(for: "Tesla")
+            XCTFail("Expected an error to be thrown")
+        } catch {
+            guard case RequestError.decode(error: is DecodingError) = error else {
+                return XCTFail("Unexpected error: \(error)")
+            }
+        }
     }
 
     func test_ClientReturnsData_RepositoryReturnsData() async throws {
 
-        client.returnValue = RemoteHeadlines(totalArticles: 1, articles: [
-            RemoteArticle(title: "title",
-                          description: "description",
-                          content: "content",
-                          url: URL(string: "www.google.com")!,
-                          image: nil,
-                          publishedAt: "todau",
-                          source: .init(name: "name", url: "www.google.com"))
-        ])
+        client.data = MockResponse.headlines
 
         guard case let .success(result) = try await sut.search(for: "Tesla") else {
             return XCTFail("Success enum is not returned")
         }
-        XCTAssertEqual(result.count, 1)
+        XCTAssertEqual(result.map(\.title), ["title"])
     }
-
 }
