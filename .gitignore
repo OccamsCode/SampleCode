@@ -164,3 +164,6 @@ Dependencies/
 *.xcscheme
 */xcuserdata
 xcuserdata/
+
+# Local API keys
+Secrets.xcconfig

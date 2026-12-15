@@ -8,4 +8,9 @@
 // Configuration settings file format documentation can be found at:
 // https://help.apple.com/xcode/#/dev745c5c974
 
-SECRET_KEY = 99684a3f9b0609746b4533074f88af10
+// Placeholder, so the project builds without a key. GNews answers 401 until you supply a real one:
+// create Secrets.xcconfig next to this file containing
+//     SECRET_KEY = <your key from the GNews dashboard>
+// Secrets.xcconfig is ignored by git. Never put a real key in this file.
+SECRET_KEY = MISSING_API_KEY
+#include? "Secrets.xcconfig"

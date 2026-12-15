@@ -9,8 +9,9 @@ import Foundation
 
 enum DomainMapper {
     static func map(_ remoteSource: RemoteSource) -> Source {
-        return Source(name: remoteSource.name,
-                      url: URL(string: remoteSource.url))
+        // Since the iOS 17 SDK, URL(string:) percent-encodes invalid text instead of returning nil
+        let url = URL(string: remoteSource.url).flatMap { $0.host == nil ? nil : $0 }
+        return Source(name: remoteSource.name, url: url)
     }
 
     static func map(_ remoteArticle: RemoteArticle) -> Article {
