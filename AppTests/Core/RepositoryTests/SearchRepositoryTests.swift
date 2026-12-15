@@ -54,7 +54,7 @@ final class SearchRepositoryTests: XCTestCase {
         }
     }
 
-    func test_ClientReturnsInvalidData_RepositoryThrowsInvalidData() async {
+    func test_ClientReturnsInvalidData_RepositoryThrowsDecodeError() async {
 
         client.data = Data("invalid".utf8)
 
@@ -62,7 +62,7 @@ final class SearchRepositoryTests: XCTestCase {
             _ = try await sut.search(for: "Tesla")
             XCTFail("Expected an error to be thrown")
         } catch {
-            guard case RequestError.invalidData = error else {
+            guard case RequestError.decode(error: is DecodingError) = error else {
                 return XCTFail("Unexpected error: \(error)")
             }
         }

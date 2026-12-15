@@ -54,7 +54,7 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
         }
     }
 
-    func test_ClientReturnsInvalidData_RepositoryThrowsInvalidData() async {
+    func test_ClientReturnsInvalidData_RepositoryThrowsDecodeError() async {
 
         client.data = Data("invalid".utf8)
 
@@ -62,7 +62,7 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
             _ = try await sut.fetchTopHeadlines(inCategory: .general)
             XCTFail("Expected an error to be thrown")
         } catch {
-            guard case RequestError.invalidData = error else {
+            guard case RequestError.decode(error: is DecodingError) = error else {
                 return XCTFail("Unexpected error: \(error)")
             }
         }
@@ -76,5 +76,16 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
             return XCTFail("Success enum is not returned")
         }
         XCTAssertEqual(result.map(\.title), ["title"])
+    }
+
+    func test_ClientReturnsOtherSuccessStatus_RepositoryReturnsData() async throws {
+
+        client.statusCode = 203
+        client.data = MockResponse.headlines
+
+        guard case let .success(result) = try await sut.fetchTopHeadlines(inCategory: .general) else {
+            return XCTFail("Success enum is not returned")
+        }
+        XCTAssertEqual(result.count, 1)
     }
 }
