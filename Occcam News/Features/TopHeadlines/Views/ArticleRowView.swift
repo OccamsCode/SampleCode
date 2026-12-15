@@ -7,40 +7,31 @@
 
 import SwiftUI
 
-struct ArticleRowView: View {
-
-    enum Action {
-        case onShare
-        case onBookmark
-    }
-
-    let article: Article
-    @ViewBuilder let bookmarkIcon: () -> Image
-    let action: (ArticleRowView.Action) -> Void
-    let relativeDateFormatter = RelativeDateTimeFormatter()
+@MainActor
+struct ArticleRowView {
+    // MARK: Environment
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
+    // MARK: Private Properties
+    // Shared by every row, because creating a formatter is expensive
+    private static let relativeDateFormatter = RelativeDateTimeFormatter()
+
+    // MARK: Public Properties
+    let article: Article
+
+    // MARK: Computed Properties
+    private var articleInformationText: String {
+        let relativeTime = Self.relativeDateFormatter.localizedString(for: article.publishedAt, relativeTo: .now)
+        return "\(article.source.name) · \(relativeTime)"
+    }
+}
+
+// MARK: - View
+extension ArticleRowView: View {
+    // MARK: Body
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            AsyncImage(url: article.image) { phase in
-                switch phase {
-                case .empty:
-                        ProgressView()
-                case .success(let image):
-                    image
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-
-                case .failure:
-                        Image(systemName: "photo")
-                            .imageScale(.large)
-                @unknown default:
-                    fatalError()
-                }
-            }
-            .asyncImageFrame(horizontalSizeClass ?? .compact)
-            .background(Color.gray.opacity(0.3))
-            .clipped()
+            ArticleImageView(url: article.image)
 
             VStack(alignment: .leading, spacing: 8) {
                 Text(article.title)
@@ -60,45 +51,110 @@ struct ArticleRowView: View {
                         .foregroundColor(.secondary)
                         .lineLimit(2)
                     Spacer()
-                    Button { action(.onBookmark) } label: {
-                        bookmarkIcon()
-                    }
-                    .buttonStyle(.bordered)
-
-                    Button { action(.onShare) } label: {
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                    .buttonStyle(.bordered)
+                    BookmarkButton(article: article)
+                    ShareButton(url: article.url)
                 }
             }
             .padding([.horizontal, .bottom])
         }
     }
+}
 
-    var articleInformationText: String {
-        let relativeTime = relativeDateFormatter.localizedString(for: article.publishedAt, relativeTo: .now)
-        return "\(article.source.name) · \(relativeTime)"
+// MARK: - Image
+@MainActor
+private struct ArticleImageView {
+    // MARK: Environment
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    // MARK: Public Properties
+    let url: URL?
+
+    // MARK: Computed Properties
+    private var isRegularWidth: Bool { horizontalSizeClass == .regular }
+}
+
+extension ArticleImageView: View {
+    // MARK: Body
+    var body: some View {
+        AsyncImage(url: url) { phase in
+            switch phase {
+            case .empty:
+                ProgressView()
+            case .success(let image):
+                image
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+            case .failure:
+                Image(systemName: "photo")
+                    .imageScale(.large)
+            @unknown default:
+                fatalError()
+            }
+        }
+        .frame(maxWidth: .infinity,
+               minHeight: isRegularWidth ? nil : 200,
+               idealHeight: isRegularWidth ? 200 : nil,
+               maxHeight: isRegularWidth ? 250 : 300)
+        .background(Color.gray.opacity(0.3))
+        .clipped()
     }
 }
 
-fileprivate extension View {
+// MARK: - Bookmark Button
+// Observes the bookmarks here, so a change updates only the buttons and not whole rows
+@MainActor
+private struct BookmarkButton {
+    // MARK: Environment
+    @EnvironmentObject private var bookmarks: ArticleBookmarkObservable<PlistStore<[Article]>>
 
-    @ViewBuilder
-    func asyncImageFrame(_ horizontalSizeClass: UserInterfaceSizeClass) -> some View {
-        switch horizontalSizeClass {
-        case .regular:
-            frame(maxWidth: .infinity, idealHeight: 200, maxHeight: 250)
-        default:
-            frame(maxWidth: .infinity, minHeight: 200, maxHeight: 300)
+    // MARK: Public Properties
+    let article: Article
+
+    // MARK: Functions
+    private func toggleBookmark() {
+        if bookmarks.isBookmarked(for: article) {
+            bookmarks.removeBookmark(for: article)
+        } else {
+            bookmarks.addBookmark(for: article)
         }
     }
-
 }
 
-struct ArticleRowView_Previews: PreviewProvider {
-    static var previews: some View {
-        ArticleRowView(article: .preview(),
-                       bookmarkIcon: { Image(systemName: "bookmark.fill") },
-                       action: { _ in })
+extension BookmarkButton: View {
+    // MARK: Body
+    var body: some View {
+        Button(action: toggleBookmark) {
+            Image(systemName: bookmarks.isBookmarked(for: article) ? "bookmark.fill" : "bookmark")
+        }
+        .buttonStyle(.bordered)
     }
+}
+
+// MARK: - Share Button
+@MainActor
+private struct ShareButton {
+    // MARK: Public Properties
+    let url: URL
+
+    // MARK: @State
+    @State private var isSharing = false
+}
+
+extension ShareButton: View {
+    // MARK: Body
+    var body: some View {
+        Button { isSharing = true } label: {
+            Image(systemName: "square.and.arrow.up")
+        }
+        .buttonStyle(.bordered)
+        .sheet(isPresented: $isSharing) {
+            ShareView(activityItems: [url])
+                .edgesIgnoringSafeArea(.bottom)
+        }
+    }
+}
+
+#Preview {
+    ArticleRowView(article: .preview())
+        .environmentObject(ArticleBookmarkObservable(PlistStore<[Article]>("preview-bookmarks")))
 }
