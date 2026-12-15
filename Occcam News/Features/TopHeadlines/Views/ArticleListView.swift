@@ -9,21 +9,8 @@ import SwiftUI
 
 struct ArticleListView: View {
 
-    enum Action: Identifiable {
-        case selected(Article)
-        case share(Article)
-
-        var id: String {
-            switch self {
-            case .selected(let article): return "selected:\(article.id)"
-            case .share(let article): return "share:\(article.id)"
-            }
-        }
-    }
-
     let articles: [Article]
-    @State private var articleAction: ArticleListView.Action?
-    @EnvironmentObject var bookmarks: ArticleBookmarkObservable<PlistStore<[Article]>>
+    @State private var selectedArticle: Article?
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     private var regularHorizontalSizeClass: Bool {
@@ -33,44 +20,20 @@ struct ArticleListView: View {
     var body: some View {
         AdaptiveLayoutContentView {
             ForEach(articles) { article in
-                ArticleRowView(article: article,
-                               bookmarkIcon: {
-                    Image(systemName: bookmarks.isBookmarked(for: article) ? "bookmark.fill" : "bookmark")
-                },
-                               action: {
-                    switch $0 {
-                    case .onShare: articleAction = .share(article)
-                    case .onBookmark: toogleBookmark(for: article)
+                ArticleRowView(article: article)
+                    .onTapGesture {
+                        selectedArticle = article
                     }
-                })
-                .onTapGesture {
-                    articleAction = .selected(article)
-                }
-                .frame(height: regularHorizontalSizeClass ? 360 : nil)
-                .background( regularHorizontalSizeClass ? Color(uiColor: .systemBackground) : .clear)
-                .mask(RoundedRectangle(cornerRadius: regularHorizontalSizeClass ? 8 : 0))
-                .shadow(radius: regularHorizontalSizeClass ? 4 : 0)
-                .padding(.bottom, regularHorizontalSizeClass ? 4 : 0)
+                    .frame(height: regularHorizontalSizeClass ? 360 : nil)
+                    .background( regularHorizontalSizeClass ? Color(uiColor: .systemBackground) : .clear)
+                    .mask(RoundedRectangle(cornerRadius: regularHorizontalSizeClass ? 8 : 0))
+                    .shadow(radius: regularHorizontalSizeClass ? 4 : 0)
+                    .padding(.bottom, regularHorizontalSizeClass ? 4 : 0)
             }
         }
-        .sheet(item: $articleAction) { action in
-
-            switch action {
-            case .selected(let article):
-                SafariView(url: article.url)
-                    .edgesIgnoringSafeArea(.bottom)
-            case .share(let article):
-                ShareView(activityItems: [article.url])
-                    .edgesIgnoringSafeArea(.bottom)
-            }
-        }
-    }
-
-    private func toogleBookmark(for article: Article) {
-        if bookmarks.isBookmarked(for: article) {
-            bookmarks.removeBookmark(for: article)
-        } else {
-            bookmarks.addBookmark(for: article)
+        .sheet(item: $selectedArticle) { article in
+            SafariView(url: article.url)
+                .edgesIgnoringSafeArea(.bottom)
         }
     }
 }
