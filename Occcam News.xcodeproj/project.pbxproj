@@ -59,6 +59,7 @@
 		BAA3ACED29C5320F00033620 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BAA3ACEC29C5320E00033620 /* Config.xcconfig */; };
 		BAB15ED52B4DF4E000B5CCEF /* BPContentUnavailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB15ED42B4DF4E000B5CCEF /* BPContentUnavailableView.swift */; };
 		BAF1D4DC2A93DE0000C93976 /* Poppify in Frameworks */ = {isa = PBXBuildFile; productRef = BAF1D4DB2A93DE0000C93976 /* Poppify */; };
+		BAA1D0012F90000100AA0002 /* ArticleBookmarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA1D0012F90000100AA0001 /* ArticleBookmarkTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -133,6 +134,7 @@
 		BAA281F92B33361B006E4DA6 /* MenuItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuItemView.swift; sourceTree = "<group>"; };
 		BAA3ACEC29C5320E00033620 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		BAB15ED42B4DF4E000B5CCEF /* BPContentUnavailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BPContentUnavailableView.swift; sourceTree = "<group>"; };
+		BAA1D0012F90000100AA0001 /* ArticleBookmarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleBookmarkTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -201,6 +203,7 @@
 		BA1F37E525DAC85B007CC963 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
+				BAA1D0012F90000100AA0003 /* Features */,
 				BA86B7442B04ED69001DD073 /* Core */,
 				BA1F37E825DAC85B007CC963 /* Info.plist */,
 			);
@@ -519,6 +522,22 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		BAA1D0012F90000100AA0003 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				BAA1D0012F90000100AA0004 /* Bookmarks */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BAA1D0012F90000100AA0004 /* Bookmarks */ = {
+			isa = PBXGroup;
+			children = (
+				BAA1D0012F90000100AA0001 /* ArticleBookmarkTests.swift */,
+			);
+			path = Bookmarks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -750,6 +769,7 @@
 			files = (
 				BA86B74A2B04EE1C001DD073 /* RemoteModelTests.swift in Sources */,
 				BA86B7642B04F99F001DD073 /* DomainMapperTests.swift in Sources */,
+				BAA1D0012F90000100AA0002 /* ArticleBookmarkTests.swift in Sources */,
 				BA86B74C2B04EE6A001DD073 /* XCTest+Extension.swift in Sources */,
 				BA504FEF2B17915C00865F6E /* SearchRepositoryTests.swift in Sources */,
 				BA86B78C2B08DA5B001DD073 /* TopHeadlinesRepositoryTests.swift in Sources */,

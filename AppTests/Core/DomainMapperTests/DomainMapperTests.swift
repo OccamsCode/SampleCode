@@ -30,7 +30,8 @@ final class DomainMapperTests: XCTestCase {
 
     // MARK: - Remote Article
     func testMap_RemoteArticle_to_Article() {
-        let object = RemoteArticle(title: "title",
+        let object = RemoteArticle(id: "1",
+                                   title: "title",
                                    description: "description",
                                    content: "content",
                                    url: URL(string: "https://bc.ctvnews.ca/b-c-to-test-emergency-alert-system-wednesday-1.6644970")!,
@@ -39,6 +40,7 @@ final class DomainMapperTests: XCTestCase {
                                    source: RemoteSource(name: "BBC", url: "https://www.bbc.co.uk/news"))
         let result = DomainMapper.map(object)
 
+        XCTAssertEqual(result.id, object.id)
         XCTAssertEqual(result.title, object.title)
         XCTAssertEqual(result.description, object.description)
         XCTAssertEqual(result.url, object.url)
@@ -47,7 +49,8 @@ final class DomainMapperTests: XCTestCase {
     }
 
     func testMap_RemoteArticleInvalidImage_to_Article() {
-        let object = RemoteArticle(title: "title",
+        let object = RemoteArticle(id: "1",
+                                   title: "title",
                                    description: "description",
                                    content: "content",
                                    url: URL(string: "https://bc.ctvnews.ca/b-c-to-test-emergency-alert-system-wednesday-1.6644970")!,
@@ -56,6 +59,7 @@ final class DomainMapperTests: XCTestCase {
                                    source: RemoteSource(name: "BBC", url: "https://www.bbc.co.uk/news"))
         let result = DomainMapper.map(object)
 
+        XCTAssertEqual(result.id, object.id)
         XCTAssertEqual(result.title, object.title)
         XCTAssertEqual(result.description, object.description)
         XCTAssertEqual(result.url, object.url)
@@ -66,7 +70,8 @@ final class DomainMapperTests: XCTestCase {
     // MARK: - Remote Headlines
     func testMap_RemoteHeadlines_to_ArticlesCount() {
         let object = RemoteHeadlines(totalArticles: 1, articles: [
-            RemoteArticle(title: "title",
+            RemoteArticle(id: "1",
+                           title: "title",
                            description: "description",
                            content: "content",
                            url: URL(string: "https://bc.ctvnews.ca/b-c-to-test-emergency-alert-system-wednesday-1.6644970")!,
