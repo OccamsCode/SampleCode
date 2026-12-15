@@ -32,7 +32,7 @@ struct SearchTabView: View {
         }
         .navigationTitle("Search")
         .searchable(text: $observable.searchTerm)
-        .onChange(of: observable.searchTerm) { newValue in
+        .onChange(of: observable.searchTerm) { _, newValue in
             if newValue.isEmpty { observable.resetToIdle() }
         }
         .onSubmit(of: .search, search)

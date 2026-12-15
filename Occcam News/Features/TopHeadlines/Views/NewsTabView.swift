@@ -22,7 +22,7 @@ struct NewsTabView: View {
                 .navigationBarItems(trailing:
                     NavigationItemsView(selection: $observable.selectedCategory, buttonAction: observable.load)
                 )
-                .onChange(of: observable.selectedCategory) { _ in
+                .onChange(of: observable.selectedCategory) { _, _ in
                     observable.load()
                 }
         }

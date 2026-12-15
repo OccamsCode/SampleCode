@@ -20,7 +20,7 @@ class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where Local
     }
 
     func isBookmarked(for article: Article) -> Bool {
-        bookmarks.first { article.id == $0.id } != nil
+        bookmarks.contains { isSameArticle($0, article) }
     }
 
     func addBookmark(for article: Article) {
@@ -31,10 +31,15 @@ class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where Local
 
     @discardableResult
     func removeBookmark(for article: Article) -> Article? {
-        guard let index = bookmarks.firstIndex(where: { article.id == $0.id }) else { return nil }
+        guard let index = bookmarks.firstIndex(where: { isSameArticle($0, article) }) else { return nil }
         let removedArticle = bookmarks.remove(at: index)
         persistBookmarks()
         return removedArticle
+    }
+
+    // Bookmarks saved before articles had a uuid can only be matched by URL
+    private func isSameArticle(_ lhs: Article, _ rhs: Article) -> Bool {
+        lhs.id == rhs.id || lhs.url == rhs.url
     }
 
     private func persistBookmarks() {

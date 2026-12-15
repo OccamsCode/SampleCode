@@ -21,12 +21,15 @@ enum DomainMapper {
             return formatter
         }()
 
-        return Article(title: remoteArticle.title,
-                       description: remoteArticle.description,
-                       url: remoteArticle.url,
-                       image: remoteArticle.image,
-                       publishedAt: dateFormatter.date(from: remoteArticle.publishedAt) ?? .now,
-                       source: map(remoteArticle.source))
+        return Article(
+            uuid: remoteArticle.id,
+            title: remoteArticle.title,
+            description: remoteArticle.description,
+            url: remoteArticle.url,
+            image: remoteArticle.image,
+            publishedAt: dateFormatter.date(from: remoteArticle.publishedAt) ?? .now,
+            source: map(remoteArticle.source)
+        )
     }
 
     static func map(_ remoteHeadlines: RemoteHeadlines) -> (Int, [Article]) {

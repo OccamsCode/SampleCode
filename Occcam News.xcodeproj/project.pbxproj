@@ -56,9 +56,10 @@
 		BAA281F82B325859006E4DA6 /* MenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA281F72B325859006E4DA6 /* MenuItem.swift */; };
 		BAA281FA2B33361B006E4DA6 /* MenuItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA281F92B33361B006E4DA6 /* MenuItemView.swift */; };
 		BAA2B721293FF5F000FB0034 /* Swifter in Frameworks */ = {isa = PBXBuildFile; productRef = BAA2B720293FF5F000FB0034 /* Swifter */; };
-		BAA3ACED29C5320F00033620 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BAA3ACEC29C5320E00033620 /* Config.xcconfig */; };
 		BAB15ED52B4DF4E000B5CCEF /* BPContentUnavailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB15ED42B4DF4E000B5CCEF /* BPContentUnavailableView.swift */; };
+		BAD0C1B02F366576003E4520 /* PixelCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAD0C1AF2F366576003E4520 /* PixelCell.swift */; };
 		BAF1D4DC2A93DE0000C93976 /* Poppify in Frameworks */ = {isa = PBXBuildFile; productRef = BAF1D4DB2A93DE0000C93976 /* Poppify */; };
+		BAA1D0012F90000100AA0002 /* ArticleBookmarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA1D0012F90000100AA0001 /* ArticleBookmarkTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -133,6 +134,8 @@
 		BAA281F92B33361B006E4DA6 /* MenuItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuItemView.swift; sourceTree = "<group>"; };
 		BAA3ACEC29C5320E00033620 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		BAB15ED42B4DF4E000B5CCEF /* BPContentUnavailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BPContentUnavailableView.swift; sourceTree = "<group>"; };
+		BAD0C1AF2F366576003E4520 /* PixelCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelCell.swift; sourceTree = "<group>"; };
+		BAA1D0012F90000100AA0001 /* ArticleBookmarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleBookmarkTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -201,6 +204,7 @@
 		BA1F37E525DAC85B007CC963 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
+				BAA1D0012F90000100AA0003 /* Features */,
 				BA86B7442B04ED69001DD073 /* Core */,
 				BA1F37E825DAC85B007CC963 /* Info.plist */,
 			);
@@ -389,6 +393,7 @@
 		BA86B7752B064E30001DD073 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				BAD0C1AE2F36655F003E4520 /* UI */,
 				BAA281F62B325841006E4DA6 /* Models */,
 				BA86B7762B064E38001DD073 /* DesignSystem */,
 			);
@@ -519,6 +524,30 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		BAA1D0012F90000100AA0003 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				BAA1D0012F90000100AA0004 /* Bookmarks */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BAA1D0012F90000100AA0004 /* Bookmarks */ = {
+			isa = PBXGroup;
+			children = (
+				BAA1D0012F90000100AA0001 /* ArticleBookmarkTests.swift */,
+			);
+			path = Bookmarks;
+			sourceTree = "<group>";
+		};
+		BAD0C1AE2F36655F003E4520 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				BAD0C1AF2F366576003E4520 /* PixelCell.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -637,7 +666,6 @@
 			files = (
 				BA1F37B325DA9CEF007CC963 /* LaunchScreen.storyboard in Resources */,
 				BA1F37B025DA9CEF007CC963 /* Assets.xcassets in Resources */,
-				BAA3ACED29C5320F00033620 /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -738,6 +766,7 @@
 				BA504FF22B18C1D700865F6E /* SearchObservable.swift in Sources */,
 				BA504FF62B18C40B00865F6E /* SearchTabView.swift in Sources */,
 				BA504FED2B14FBD400865F6E /* DataStore.swift in Sources */,
+				BAD0C1B02F366576003E4520 /* PixelCell.swift in Sources */,
 				BAA281F82B325859006E4DA6 /* MenuItem.swift in Sources */,
 				BA86B7842B081883001DD073 /* InjectedValues+Extension.swift in Sources */,
 				BA86B7872B081ADB001DD073 /* NewsRepository.swift in Sources */,
@@ -750,6 +779,7 @@
 			files = (
 				BA86B74A2B04EE1C001DD073 /* RemoteModelTests.swift in Sources */,
 				BA86B7642B04F99F001DD073 /* DomainMapperTests.swift in Sources */,
+				BAA1D0012F90000100AA0002 /* ArticleBookmarkTests.swift in Sources */,
 				BA86B74C2B04EE6A001DD073 /* XCTest+Extension.swift in Sources */,
 				BA504FEF2B17915C00865F6E /* SearchRepositoryTests.swift in Sources */,
 				BA86B78C2B08DA5B001DD073 /* TopHeadlinesRepositoryTests.swift in Sources */,
@@ -845,7 +875,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -901,7 +931,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -919,7 +949,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 592QM63P2J;
 				INFOPLIST_FILE = "Occcam News/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -939,7 +969,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 592QM63P2J;
 				INFOPLIST_FILE = "Occcam News/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -959,7 +989,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 592QM63P2J;
 				INFOPLIST_FILE = AppTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -983,7 +1013,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 592QM63P2J;
 				INFOPLIST_FILE = AppTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1005,7 +1035,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.tech-test.BehaviourTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1023,7 +1053,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.tech-test.BehaviourTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";

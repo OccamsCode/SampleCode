@@ -15,7 +15,7 @@ struct RemoteHeadlines: Decodable {
 
 // MARK: - Remote Article
 struct RemoteArticle: Decodable {
-    let title, description, content: String
+    let id, title, description, content: String
     let url: URL
     let image: URL?
     let publishedAt: String

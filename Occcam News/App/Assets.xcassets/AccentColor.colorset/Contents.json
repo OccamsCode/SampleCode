@@ -2,8 +2,8 @@
   "colors" : [
     {
       "color" : {
-        "platform" : "ios",
-        "reference" : "systemBlueColor"
+        "platform" : "osx",
+        "reference" : "systemIndigoColor"
       },
       "idiom" : "universal"
     }

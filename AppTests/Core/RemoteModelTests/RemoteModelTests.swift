@@ -20,6 +20,7 @@ final class RemoteModelTests: XCTestCase {
 
     func test_Decoding_RemoteArticle() throws {
         try decodeModel { (model: RemoteArticle) in
+            XCTAssertEqual(model.id, "dce6030d8e864d4e9cd3e28a291eea4c")
             XCTAssertEqual(model.title, "B.C. to test emergency alert system Wednesday")
             XCTAssertEqual(model.description, "B.C. will be testing the emergency alert system Wednesday, sending a text message to cellphones and interrupting TV and radio broadcasts.")
             XCTAssertEqual(model.content, "B.C. will be testing the emergency alert system Wednesday, sending a text message to cellphones and interrupting TV and radio broadcasts.\nThe test will take place at 1:55 p.m., according to officials.\n\"This test will assess the system’s readiness for... [1086 chars]")
