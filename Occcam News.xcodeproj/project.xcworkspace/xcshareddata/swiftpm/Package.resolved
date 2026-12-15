@@ -1,4 +1,5 @@
 {
+  "originHash" : "88069c9a7c0ba014de689c74155ad0eb98cbe3a815e34f38bff6df121dbc5970",
   "pins" : [
     {
       "identity" : "injection",
@@ -14,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/OccamsCode/Poppify",
       "state" : {
-        "revision" : "da51e28251dcf17d68c07e348207c0718d76d96a",
-        "version" : "1.0.4"
+        "revision" : "8c0503b8b2c50db6e931fe90b7793d77f268b4f4",
+        "version" : "1.1.0"
       }
     },
     {
@@ -28,5 +29,5 @@
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

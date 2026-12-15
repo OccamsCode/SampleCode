@@ -9,7 +9,7 @@ import Foundation
 import Injection
 import Poppify
 
-final class NewsClient: Client {
+final class NewsClient: AsyncHTTPClient {
     @Injected(\.environmentProvider) var environment: EnvironmentType
-    @Injected(\.sessionProvider) var urlSession: URLSessionType
+    @Injected(\.sessionProvider) var urlSession: AsyncURLSessionType
 }

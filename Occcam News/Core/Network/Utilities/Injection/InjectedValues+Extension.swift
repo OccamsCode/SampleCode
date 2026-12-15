@@ -11,11 +11,11 @@ import Poppify
 
 // MARK: - Providers
 private struct SessionProviderKey: InjectionKey {
-    static var currentValue: URLSessionType = URLSession.shared
+    static var currentValue: AsyncURLSessionType = URLSession.shared
 }
 
 private struct ClientProviderKey: InjectionKey {
-    static var currentValue: Client = NewsClient()
+    static var currentValue: AsyncHTTPClient = NewsClient()
 }
 
 private struct EnvironmentProviderKey: InjectionKey {
@@ -34,14 +34,18 @@ private struct EnvironmentProviderKey: InjectionKey {
     }
 }
 
+private struct ResponseProcessorProviderKey: InjectionKey {
+    static var currentValue: ResponseProcessor = HeadlinesResponseProcessor()
+}
+
 // MARK: - Injected Values
 extension InjectedValues {
-    var clientProvider: Client {
+    var clientProvider: AsyncHTTPClient {
         get { Self[ClientProviderKey.self] }
         set { Self[ClientProviderKey.self] = newValue }
     }
 
-    var sessionProvider: URLSessionType {
+    var sessionProvider: AsyncURLSessionType {
         get { Self[SessionProviderKey.self] }
         set { Self[SessionProviderKey.self] = newValue }
     }
@@ -49,5 +53,10 @@ extension InjectedValues {
     var environmentProvider: EnvironmentType {
         get { Self[EnvironmentProviderKey.self] }
         set { Self[EnvironmentProviderKey.self] = newValue }
+    }
+    
+    var responseProcessorProvider: ResponseProcessor {
+        get { Self[ResponseProcessorProviderKey.self] }
+        set { Self[ResponseProcessorProviderKey.self] = newValue }
     }
 }
