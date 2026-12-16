@@ -50,6 +50,7 @@ extension XCTestCase {
     }
 
     /// Gives a late response time to be handled, for checking that it changed nothing.
+    @MainActor
     func allowLateResponseToArrive() async throws {
         try await Task.sleep(nanoseconds: 100_000_000)
     }
