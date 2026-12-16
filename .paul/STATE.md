@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-16)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 1 of 6 (Full checking and main-actor models) — Planning
-Plan: 01-01 created, awaiting approval (01-02 drafted to follow it)
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-16 21:52 — Created .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md
+Phase: 1 of 6 (Full checking and main-actor models) — In progress
+Plan: 01-01 applied, awaiting UNIFY (01-02 drafted to follow it)
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-16 22:35 — Applied .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md: 3 of 3 tasks passed
 
 Progress:
 - Milestone: [░░░░░░░░░░] 0%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [Applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -59,9 +59,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-12-16 21:52
-Stopped at: Plan 01-01 created
-Next action: Review and approve plan, then run /paul:apply .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md
+Last session: 2026-12-16 22:35
+Stopped at: Plan 01-01 applied
+Next action: Run /paul:unify .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md
 Resume file: .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md
 
 ---
