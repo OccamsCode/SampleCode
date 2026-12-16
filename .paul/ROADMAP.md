@@ -1,0 +1,72 @@
+---
+description: "Occam News — milestone and phase structure"
+type: Roadmap
+about: "Occam News"
+---
+
+# Roadmap: Occam News
+
+## Overview
+
+Move the app to Swift 6 in small steps, so each kind of work runs in the right place and the compiler can check it. Every step is its own pull request and leaves the app working.
+
+## Current Milestone
+
+**v0.3 Swift 6 Migration** (v0.3.0)
+Status: In progress
+Phases: 0 of 6 complete
+
+## Phases
+
+This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md). `/paul:plan` confirms each phase and adds its plans.
+
+| Phase | Name | Plans | Status | Completed |
+|-------|------|-------|--------|-----------|
+| 1 | Full checking and main-actor models | 2 | Planning | - |
+| 2 | Dependencies without global state | TBD | Not started | - |
+| 3 | Background work on purpose | TBD | Not started | - |
+| 4 | Swift 6 mode | TBD | Not started | - |
+| 5 | Sendable in Poppify | TBD | Not started | - |
+| 6 | Move to @Observable | TBD | Not started | - |
+
+## Phase Details
+
+### Phase 1: Full checking and main-actor models
+
+**Goal:** Full concurrency checking is on as warnings, and the three UI models and `LoadableObject` are `@MainActor`.
+**Depends on:** Nothing
+**Scope:** Also fix article dates in regions with other calendars, and stop search history being overwritten before it loads.
+
+**Plans:**
+- [ ] 01-01: Turn on full checking, and put the UI models on the main actor
+- [ ] 01-02: Fix article dates and search history
+
+### Phase 2: Dependencies without global state
+
+**Goal:** Dependencies are passed through initialisers, and the client and repository are `Sendable` structs.
+**Depends on:** Phase 1
+**Scope:** Remove Injection and Swifter.
+
+### Phase 3: Background work on purpose
+
+**Goal:** Fetching, decoding and mapping are `@concurrent`, with a test that decoding stays off the main thread. Then Approachable Concurrency is turned on.
+**Depends on:** Phase 2
+
+### Phase 4: Swift 6 mode
+
+**Goal:** All three targets build in Swift 6 mode with no concurrency warnings, and every screen has been tried.
+**Depends on:** Phase 3
+
+### Phase 5: Sendable in Poppify
+
+**Goal:** Poppify's types are `Sendable`, and `@preconcurrency import` is gone.
+**Depends on:** Phase 4
+**Note:** Most of this work is in the Poppify repository.
+
+### Phase 6: Move to @Observable
+
+**Goal:** The UI models use `@Observable`, and `AsyncContentView` no longer needs `ObservableObject`.
+**Depends on:** Phase 4
+
+---
+*Roadmap created: 2026-12-16*

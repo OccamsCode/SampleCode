@@ -1,0 +1,136 @@
+---
+description: "People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks."
+type: Project
+about: "Occam News"
+---
+
+# Occam News
+
+## What This Is
+
+Occam News is a SwiftUI news app for iPhone and iPad. People can browse headlines by category, search for articles and save bookmarks, with stories from the GNews API.
+
+The code, target, scheme and app currently spell the name "Occcam News". Correcting that is planned work.
+
+## Core Value
+
+People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
+
+Clear, well-explained code comes before extra features.
+
+## Current State
+
+| Attribute | Value |
+|-----------|-------|
+| Type | Application |
+| Version | 1.0 in Xcode; latest git tag is 0.2.0 |
+| Status | Working app, in active development |
+| Last Updated | 2026-12-16 |
+
+## Requirements
+
+### Core Features
+
+- Browse headlines by category
+- Search for articles, with recent searches
+- Save bookmarks
+- Read and share articles
+- Sidebar layout on iPad and in landscape
+
+### Validated (Shipped)
+
+- [x] All core features above
+- [x] Older responses no longer replace newer ones, and saved bookmarks are no longer lost (PR 45)
+
+### Active (In Progress)
+
+None yet.
+
+### Planned (Next)
+
+**This milestone: Swift 6 migration**
+- [ ] Swift 6 mode for all three targets, with no concurrency warnings
+- [ ] Replace the Injection package with initialiser injection
+- [ ] Remove the unused Swifter package
+
+**Later**
+- [ ] Correct the spelling from "Occcam News" to "Occam News". This covers the app name, target, scheme, folder, module and file headers. Decide on the bundle ID separately: changing it makes iOS treat the app as new, so existing installs would lose their bookmarks.
+- [ ] Update the README's "No 3rd Frameworks" section to match the rule below
+- [ ] From the README: Dark Mode, Dynamic Type, VoiceOver, UI tests, localisation, image caching, removing magic strings and numbers, and wider iPad, macOS and tvOS support
+
+### Out of Scope
+
+- The old UIKit version, which stays on its own branch
+
+## Target Users
+
+**Primary:** people assessing the author's work, such as employers and interviewers
+- They read the code, tests and pull requests as much as they use the app
+
+**Secondary:** people reading news in the app
+
+## Constraints
+
+### Technical Constraints
+
+- Supports iOS 17 and later; needs Xcode 16 or later
+- Third-party frameworks need a written justification, and mustn't conflict with the project's purpose of showing knowledge of Apple's own frameworks. The author's own packages are fine.
+- The API key stays out of git, in `Secrets.xcconfig`
+- New and refactored views follow the rules in `.claude/rules/`
+
+### Business Constraints
+
+- Every change to `main` goes through a pull request. Merge with squash or rebase; merge commits are blocked.
+- No deadline
+
+## Key Decisions
+
+| Decision | Rationale | Date | Status |
+|----------|-----------|------|--------|
+| Code is nonisolated by default, with `@MainActor` only on UI models | Keeps non-UI work off the main actor, and makes isolation visible | 2026-12-16 | Recommended in discovery; confirm when planning |
+| Replace Injection with initialiser injection | Injection relies on mutable global state, which Swift 6 rejects | 2026-12-16 | Recommended in discovery; confirm when planning |
+| Remove Swifter | No code uses it | 2026-12-16 | Active |
+| Third-party frameworks allowed with justification | Replaces the README's outright ban | 2026-12-16 | Active |
+
+Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
+
+## Success Metrics
+
+| Metric | Target | Current | Status |
+|--------|--------|---------|--------|
+| Swift 6 mode | All three targets, no concurrency warnings | Swift 5; nine problems found | Not started |
+| Unit tests | All passing | 29 of 29 | On track |
+| Code coverage | Over 65% | Not measured recently | Unknown |
+| Non-UI work off the main actor | Decoding and file access, protected by a test | True, but untested | At risk |
+| CI | Build and tests pass on every PR | Turned off the week of 2026-12-15 | At risk |
+
+## Tech Stack / Tools
+
+| Layer | Technology | Notes |
+|-------|------------|-------|
+| UI | SwiftUI | iOS 17+ |
+| Language | Swift 5 mode | Moving to Swift 6 |
+| Networking | Poppify 1.1.0 | The author's package |
+| Dependencies | Injection 0.1.0 | The author's package; due to be removed |
+| Storage | Plist files | Bookmarks and search history |
+| News source | GNews API | Needs an API key |
+| Tests | XCTest | 29 unit tests, no UI tests yet |
+| CI | GitHub Actions | Build workflow off this week |
+
+## Specialized Flows
+
+See: .paul/SPECIAL-FLOWS.md
+
+Quick Reference:
+- /swift-code-review → Swift code changes
+- /mattpocock-skills:tdd → Bug fixes and behaviour changes
+
+## Links
+
+| Resource | URL |
+|----------|-----|
+| Repository | https://github.com/OccamsCode/SampleCode |
+
+---
+*PROJECT.md — Updated when requirements or context change*
+*Last updated: 2026-12-16*

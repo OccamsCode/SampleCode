@@ -1,0 +1,34 @@
+name = "Occam News"
+version = "0.3.0"
+status = "active"
+path = "."
+tags = []
+
+[paul]
+version = "1.4.0"
+source = "https://chrisai.cv/skool"
+
+[milestone]
+name = "v0.3 Swift 6 Migration"
+version = "0.3.0"
+status = "in_progress"
+phases = 6
+
+[phase]
+number = 1
+name = "Full checking and main-actor models"
+status = "in_progress"
+plans_completed = 0
+
+[loop]
+position = "APPLY"
+plan = "01-01"
+plan_path = "phases/01-full-checking-main-actor-models/01-01-PLAN.md"
+
+[satellite]
+groom = true
+
+[stats]
+total_plans = 0
+total_phases = 0
+last_activity = "2026-12-16T21:51:55+00:00"
