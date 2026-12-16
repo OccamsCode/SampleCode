@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+@MainActor
 class ArticleListViewObservable: ObservableObject, LoadableObject {
 
     private let repository: TopHeadlinesRepository
@@ -28,7 +29,6 @@ class ArticleListViewObservable: ObservableObject, LoadableObject {
         self.selectedCategory = category
     }
 
-    @MainActor
     func fetchArticles() async {
 
         if Task.isCancelled { return }
@@ -50,7 +50,6 @@ class ArticleListViewObservable: ObservableObject, LoadableObject {
     }
 
     /// Cancels any earlier load, so an older response can't replace a newer one
-    @MainActor
     func load() {
         loadTask?.cancel()
         loadTask = Task {

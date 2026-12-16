@@ -7,10 +7,11 @@
 
 import SwiftUI
 
+@MainActor
 protocol LoadableObject: ObservableObject {
     associatedtype Output
-    nonisolated var phase: LoadingState<Output> { get }
-    @MainActor func load()
+    var phase: LoadingState<Output> { get }
+    func load()
 }
 
 struct AsyncContentView<Source, LoadingView, Idle, Content>: View
