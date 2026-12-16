@@ -10,6 +10,7 @@ import SwiftUI
 class ArticleListViewObservable: ObservableObject, LoadableObject {
 
     private let repository: TopHeadlinesRepository
+    private var loadTask: Task<Void, Never>?
     @Published private(set) var phase: LoadingState<[Article]>
     @Published var selectedCategory: NewsCategory {
         didSet {
@@ -48,8 +49,11 @@ class ArticleListViewObservable: ObservableObject, LoadableObject {
         }
     }
 
+    /// Cancels any earlier load, so an older response can't replace a newer one
+    @MainActor
     func load() {
-        Task {
+        loadTask?.cancel()
+        loadTask = Task {
             await fetchArticles()
         }
     }

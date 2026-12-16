@@ -11,6 +11,7 @@ import Foundation
 class SearchObservable: ObservableObject, LoadableObject {
 
     private let repository: SearchNewsRepository
+    private var loadTask: Task<Void, Never>?
     private let dataStore = PlistStore<[String]>("SearchHistory")
     @Published private(set) var phase: LoadingState<[Article]>
     @Published var searchTerm: String
@@ -31,10 +32,14 @@ class SearchObservable: ObservableObject, LoadableObject {
         if searchHistoryItems.isEmpty { loadSearchHistory() }
     }
 
+    private var searchQuery: String {
+        searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     func searchArticles() async {
 
         if Task.isCancelled { return }
-        let searchQuery = searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
+        let searchQuery = searchQuery
         if searchQuery.isEmpty { return }
         phase = .loading
         do {
@@ -52,13 +57,20 @@ class SearchObservable: ObservableObject, LoadableObject {
         }
     }
 
-    nonisolated func load() {
-        Task {
+    /// Cancels any earlier search, so an older response can't replace a newer one
+    func load() {
+        // A blank search does nothing, so let the current one finish
+        if searchQuery.isEmpty { return }
+        loadTask?.cancel()
+        loadTask = Task {
             await searchArticles()
         }
     }
 
-    func resetToIdle() { phase = .idle }
+    func resetToIdle() {
+        loadTask?.cancel()
+        phase = .idle
+    }
 
     func addHistory(_ newSearchTerm: String) {
         if let index = searchHistoryTerms.firstIndex(where: {
