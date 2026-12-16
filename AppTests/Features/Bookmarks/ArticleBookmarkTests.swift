@@ -78,6 +78,25 @@ final class ArticleBookmarkTests: XCTestCase {
         XCTAssertEqual(reopened, original)
     }
 
+    @MainActor
+    func test_BookmarkAddedBeforeLoadingFinishes_KeepsSavedBookmarks() async throws {
+        let filename = "ArticleBookmarkTests-\(UUID().uuidString)"
+        let fileURL = FileManager.default
+            .urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("\(filename).plist")
+        addTeardownBlock { try? FileManager.default.removeItem(at: fileURL) }
+        await PlistStore<[Article]>(filename).save([.stub("1"), .stub("2")])
+
+        let sut = ArticleBookmarkObservable(PlistStore<[Article]>(filename))
+        sut.addBookmark(for: .stub("new"))
+
+        let expected: [Article] = [.stub("new"), .stub("1"), .stub("2")]
+        try await waitUntil("all bookmarks are shown") { sut.bookmarks == expected }
+        try await waitUntil("all bookmarks are saved") {
+            await PlistStore<[Article]>(filename).load() == expected
+        }
+    }
+
     private func makeArticle(uuid: String, url: URL? = nil) -> Article {
         Article(uuid: uuid,
                 title: "title",

@@ -11,11 +11,14 @@ import SwiftUI
 class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where LocalStore.Value == [Article] {
     @Published private(set) var bookmarks: [Article] = []
     private let store: LocalStore
+    private var storeTask: Task<Void, Never>?
 
     init(_ store: LocalStore) {
         self.store = store
-        Task {
-            await bookmarks = store.load() ?? []
+        storeTask = Task {
+            let savedBookmarks = await store.load() ?? []
+            // Keep any bookmarks added while the saved ones were loading
+            bookmarks += savedBookmarks.filter { !isBookmarked(for: $0) }
         }
     }
 
@@ -42,8 +45,10 @@ class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where Local
         lhs.id == rhs.id || lhs.url == rhs.url
     }
 
+    /// Waits for the load and any earlier saves, so saved bookmarks are never overwritten by a partial list
     private func persistBookmarks() {
-        Task {
+        storeTask = Task { [previousTask = storeTask] in
+            await previousTask?.value
             await store.save(bookmarks)
         }
     }
