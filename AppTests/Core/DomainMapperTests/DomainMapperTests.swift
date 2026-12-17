@@ -67,6 +67,23 @@ final class DomainMapperTests: XCTestCase {
         XCTAssertNotNil(result.publishedAt)
     }
 
+    // MARK: - Published date
+    // The bug this guards against only shows in regions with other calendars, such as Thailand.
+    // Run with -testRegion TH -testLanguage th to check it there.
+    func testMap_PublishedAt_IsReadInEveryRegion() {
+        let result = DomainMapper.map(makeRemoteArticle(publishedAt: "2023-11-15T11:35:55Z"))
+
+        // 15 November 2023, 11:35:55 UTC
+        XCTAssertEqual(result.publishedAt, Date(timeIntervalSince1970: 1_700_048_155))
+    }
+
+    func testMap_UnreadablePublishedAt_UsesNow() {
+        let before = Date.now
+        let result = DomainMapper.map(makeRemoteArticle(publishedAt: "15/11/2023"))
+
+        XCTAssertTrue((before...Date.now).contains(result.publishedAt))
+    }
+
     // MARK: - Remote Headlines
     func testMap_RemoteHeadlines_to_ArticlesCount() {
         let object = RemoteHeadlines(totalArticles: 1, articles: [
@@ -91,6 +108,17 @@ final class DomainMapperTests: XCTestCase {
 
         XCTAssertEqual(resultCount, object.totalArticles)
         XCTAssertEqual(resultArticles.count, object.articles.count)
+    }
+
+    private func makeRemoteArticle(publishedAt: String) -> RemoteArticle {
+        RemoteArticle(id: "1",
+                      title: "title",
+                      description: "description",
+                      content: "content",
+                      url: URL(string: "https://www.example.com/article")!,
+                      image: nil,
+                      publishedAt: publishedAt,
+                      source: RemoteSource(name: "BBC", url: "https://www.bbc.co.uk/news"))
     }
 }
 // swiftlint:enable line_length

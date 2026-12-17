@@ -15,19 +15,14 @@ enum DomainMapper {
     }
 
     static func map(_ remoteArticle: RemoteArticle) -> Article {
-        let dateFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ssZ"
-            return formatter
-        }()
-
         return Article(
             uuid: remoteArticle.id,
             title: remoteArticle.title,
             description: remoteArticle.description,
             url: remoteArticle.url,
             image: remoteArticle.image,
-            publishedAt: dateFormatter.date(from: remoteArticle.publishedAt) ?? .now,
+            // ISO 8601 parsing ignores the device's calendar, which DateFormatter does not
+            publishedAt: (try? Date(remoteArticle.publishedAt, strategy: .iso8601)) ?? .now,
             source: map(remoteArticle.source)
         )
     }
