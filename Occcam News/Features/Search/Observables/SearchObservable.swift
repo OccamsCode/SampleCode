@@ -12,7 +12,8 @@ class SearchObservable: ObservableObject, LoadableObject {
 
     private let repository: SearchNewsRepository
     private var loadTask: Task<Void, Never>?
-    private let dataStore = PlistStore<[String]>("SearchHistory")
+    private let dataStore: PlistStore<[String]>
+    private var storeTask: Task<Void, Never>?
     @Published private(set) var phase: LoadingState<[Article]>
     @Published var searchTerm: String
     @Published var searchHistoryTerms: [String]
@@ -23,8 +24,10 @@ class SearchObservable: ObservableObject, LoadableObject {
                   phase: LoadingState<[Article]> = .idle,
                   searchTerm: String = "",
                   searchHistoryItems: [String] = [],
-                  maximumSearchHistoryLimit: Int = 10) {
+                  maximumSearchHistoryLimit: Int = 10,
+                  dataStore: PlistStore<[String]> = PlistStore("SearchHistory")) {
         self.repository = repository
+        self.dataStore = dataStore
         self.phase = phase
         self.searchTerm = searchTerm
         self.searchHistoryTerms = searchHistoryItems
@@ -98,13 +101,20 @@ class SearchObservable: ObservableObject, LoadableObject {
     }
 
     private func loadSearchHistory() {
-        Task {
-            await self.searchHistoryTerms = dataStore.load() ?? []
+        storeTask = Task {
+            let savedTerms = await dataStore.load() ?? []
+            // Keep any terms added while the saved ones were loading, newest first
+            let olderTerms = savedTerms.filter { savedTerm in
+                !searchHistoryTerms.contains { savedTerm.caseInsensitiveCompare($0) == .orderedSame }
+            }
+            searchHistoryTerms = Array((searchHistoryTerms + olderTerms).prefix(maximumSearchHistoryLimit))
         }
     }
 
+    /// Waits for the load and any earlier saves, so saved terms are never overwritten by a partial list
     private func persistSearchHistory() {
-        Task {
+        storeTask = Task { [previousTask = storeTask] in
+            await previousTask?.value
             await dataStore.save(searchHistoryTerms)
         }
     }
