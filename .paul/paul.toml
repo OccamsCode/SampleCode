@@ -17,11 +17,13 @@ phases = 6
 [phase]
 number = 2
 name = "Dependencies without global state"
-status = "not_started"
+status = "in_progress"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "APPLY"
+plan = "02-01"
+plan_path = "phases/02-dependencies-without-global-state/02-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 2
 total_phases = 1
-last_activity = "2026-12-17T18:42:43+00:00"
+last_activity = "2026-12-17T19:29:57+00:00"
