@@ -17,7 +17,8 @@ struct RootContentView: View {
     @AppStorage("menu_item_selection") var selectedMenuItem: MenuItem.ID?
     @State private var selection = RootTab.headlines // Tracks selected tab
 
-    private let repository = NewsRepository()
+    let repository: NewsRepository
+
     var body: some View {
         switch horizontalSizeClass {
         case .regular:

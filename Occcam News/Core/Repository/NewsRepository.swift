@@ -6,20 +6,24 @@
 //
 
 import Foundation
-import Injection
 import Poppify
 
-protocol TopHeadlinesRepository {
+protocol TopHeadlinesRepository: Sendable {
     func fetchTopHeadlines(inCategory: NewsCategory) async throws -> Result<[Article], RequestError>
 }
 
-protocol SearchNewsRepository {
+protocol SearchNewsRepository: Sendable {
     func search(for query: String) async throws -> Result<[Article], RequestError>
 }
 
-final class NewsRepository {
-    @Injected(\.clientProvider) var client
-    @Injected(\.responseProcessorProvider) var processor
+struct NewsRepository {
+    private let client: any AsyncHTTPClient & Sendable
+    private let processor: any ResponseProcessor
+
+    init(client: any AsyncHTTPClient & Sendable, processor: any ResponseProcessor = HeadlinesResponseProcessor()) {
+        self.client = client
+        self.processor = processor
+    }
 }
 
 extension NewsRepository: TopHeadlinesRepository {
@@ -44,7 +48,7 @@ extension NewsRepository: SearchNewsRepository {
     }
 }
 
-protocol ResponseProcessor {
+protocol ResponseProcessor: Sendable {
     func process<T>(
         _ clientResponse: HTTPClientResponse,
         into type: T.Type

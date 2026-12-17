@@ -33,19 +33,15 @@ class MockURLSession: AsyncURLSessionType {
 
 }
 
-class MockClient: AsyncHTTPClient {
+/// Answers every request with the data, status code or error set on it.
+struct MockClient: AsyncHTTPClient, Sendable {
 
-    var environment: EnvironmentType
-    var urlSession: AsyncURLSessionType
+    var environment: EnvironmentType { MockEnvironment() }
+    var urlSession: AsyncURLSessionType { MockURLSession() }
 
     var data = Data()
     var statusCode = 200
-    var error: Error?
-
-    init(environment: EnvironmentType = MockEnvironment(), urlSession: AsyncURLSessionType = MockURLSession()) {
-        self.environment = environment
-        self.urlSession = urlSession
-    }
+    var error: MockError?
 
     func asyncRequest(with request: Requestable) async throws -> HTTPClientResponse {
         if let error { throw error }
