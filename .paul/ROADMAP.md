@@ -24,7 +24,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 |-------|------|-------|--------|-----------|
 | 1 | Full checking and main-actor models | 2/2 | ✅ Complete | 2026-12-17 |
 | 2 | Dependencies without global state | 1/1 | ✅ Complete | 2026-12-17 |
-| 3 | Background work on purpose | TBD | Not started | - |
+| 3 | Background work on purpose | 1 | Planning | - |
 | 4 | Swift 6 mode | TBD | Not started | - |
 | 5 | Sendable in Poppify | TBD | Not started | - |
 | 6 | Move to @Observable | TBD | Not started | - |
@@ -54,6 +54,9 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 **Goal:** Fetching, decoding and mapping are `@concurrent`, with a test that decoding stays off the main thread. Then Approachable Concurrency is turned on.
 **Depends on:** Phase 2
+
+**Plans:**
+- [ ] 03-01: Test and mark decoding `@concurrent`, then turn on Approachable Concurrency
 
 ### Phase 4: Swift 6 mode
 

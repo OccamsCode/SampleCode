@@ -17,11 +17,13 @@ phases = 6
 [phase]
 number = 3
 name = "Background work on purpose"
-status = "not_started"
+status = "in_progress"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "APPLY"
+plan = "03-01"
+plan_path = "phases/03-background-work-on-purpose/03-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 3
 total_phases = 2
-last_activity = "2026-12-17T19:59:27+00:00"
+last_activity = "2026-12-17T21:03:05+00:00"
