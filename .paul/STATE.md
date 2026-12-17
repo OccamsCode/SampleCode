@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-17)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 2 of 6 (Dependencies without global state) — Planning
-Plan: 02-01 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-17 19:29 — Created .paul/phases/02-dependencies-without-global-state/02-01-PLAN.md
+Phase: 2 of 6 (Dependencies without global state) — In progress
+Plan: 02-01 applied, awaiting UNIFY
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-17 19:40 — Applied .paul/phases/02-dependencies-without-global-state/02-01-PLAN.md: 3 of 3 tasks passed
 
 Progress:
 - Milestone: [██░░░░░░░░] 17% (1 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [Applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -72,15 +72,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: main
+Branch: refactor/remove-injection
 Phase 1 PRs: 46 and 47, both merged
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-17 19:29
-Stopped at: Plan 02-01 created
-Next action: Review and approve plan, then run /paul:apply .paul/phases/02-dependencies-without-global-state/02-01-PLAN.md
+Last session: 2026-12-17 19:40
+Stopped at: Plan 02-01 applied
+Next action: Run /paul:unify .paul/phases/02-dependencies-without-global-state/02-01-PLAN.md
 Resume file: .paul/phases/02-dependencies-without-global-state/02-01-PLAN.md
 
 ---
