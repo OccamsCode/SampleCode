@@ -15,20 +15,18 @@ status = "in_progress"
 phases = 6
 
 [phase]
-number = 1
-name = "Full checking and main-actor models"
-status = "in_progress"
-plans_completed = 1
+number = 2
+name = "Dependencies without global state"
+status = "not_started"
+plans_completed = 0
 
 [loop]
-position = "APPLY"
-plan = "01-02"
-plan_path = "phases/01-full-checking-main-actor-models/01-02-PLAN.md"
+position = "IDLE"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 1
-total_phases = 0
-last_activity = "2026-12-17T18:22:35+00:00"
+total_plans = 2
+total_phases = 1
+last_activity = "2026-12-17T18:42:43+00:00"

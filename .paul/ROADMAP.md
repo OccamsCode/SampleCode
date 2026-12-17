@@ -14,7 +14,7 @@ Move the app to Swift 6 in small steps, so each kind of work runs in the right p
 
 **v0.3 Swift 6 Migration** (v0.3.0)
 Status: In progress
-Phases: 0 of 6 complete
+Phases: 1 of 6 complete
 
 ## Phases
 
@@ -22,7 +22,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Full checking and main-actor models | 2 | In progress | - |
+| 1 | Full checking and main-actor models | 2/2 | ✅ Complete | 2026-12-17 |
 | 2 | Dependencies without global state | TBD | Not started | - |
 | 3 | Background work on purpose | TBD | Not started | - |
 | 4 | Swift 6 mode | TBD | Not started | - |
@@ -39,7 +39,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 **Plans:**
 - [x] 01-01: Turn on full checking, and put the UI models on the main actor
-- [ ] 01-02: Fix article dates and search history
+- [x] 01-02: Fix article dates and search history
 
 ### Phase 2: Dependencies without global state
 
