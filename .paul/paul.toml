@@ -15,20 +15,18 @@ status = "in_progress"
 phases = 6
 
 [phase]
-number = 2
-name = "Dependencies without global state"
-status = "in_progress"
+number = 3
+name = "Background work on purpose"
+status = "not_started"
 plans_completed = 0
 
 [loop]
-position = "APPLY"
-plan = "02-01"
-plan_path = "phases/02-dependencies-without-global-state/02-01-PLAN.md"
+position = "IDLE"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 2
-total_phases = 1
-last_activity = "2026-12-17T19:40:32+00:00"
+total_plans = 3
+total_phases = 2
+last_activity = "2026-12-17T19:59:27+00:00"

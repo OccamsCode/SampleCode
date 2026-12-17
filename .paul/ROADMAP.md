@@ -14,7 +14,7 @@ Move the app to Swift 6 in small steps, so each kind of work runs in the right p
 
 **v0.3 Swift 6 Migration** (v0.3.0)
 Status: In progress
-Phases: 1 of 6 complete
+Phases: 2 of 6 complete
 
 ## Phases
 
@@ -23,7 +23,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Full checking and main-actor models | 2/2 | ✅ Complete | 2026-12-17 |
-| 2 | Dependencies without global state | 1 | In progress | - |
+| 2 | Dependencies without global state | 1/1 | ✅ Complete | 2026-12-17 |
 | 3 | Background work on purpose | TBD | Not started | - |
 | 4 | Swift 6 mode | TBD | Not started | - |
 | 5 | Sendable in Poppify | TBD | Not started | - |
@@ -48,7 +48,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 **Scope:** Remove Injection and Swifter.
 
 **Plans:**
-- [ ] 02-01: Pass dependencies through initialisers, and remove Injection and Swifter
+- [x] 02-01: Pass dependencies through initialisers, and remove Injection and Swifter
 
 ### Phase 3: Background work on purpose
 
@@ -62,9 +62,9 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 ### Phase 5: Sendable in Poppify
 
-**Goal:** Poppify's types are `Sendable`, and `@preconcurrency import` is gone.
+**Goal:** Poppify's types are `Sendable`, so the app can store them directly.
 **Depends on:** Phase 4
-**Note:** Most of this work is in the Poppify repository.
+**Note:** Most of this work is in the Poppify repository. Phase 2 avoided `@preconcurrency import` by storing only plain values in `NewsClient`, so this phase is optional: it would let `NewsClient` store Poppify's environment instead of building it on demand.
 
 ### Phase 6: Move to @Observable
 
