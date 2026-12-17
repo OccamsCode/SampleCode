@@ -27,7 +27,8 @@ struct NewsRepository {
 }
 
 extension NewsRepository: TopHeadlinesRepository {
-    func fetchTopHeadlines(inCategory category: NewsCategory) async throws -> Result<[Article], RequestError> {
+    /// Runs in the background, so decoding and mapping never block the main thread.
+    @concurrent func fetchTopHeadlines(inCategory category: NewsCategory) async throws -> Result<[Article], RequestError> {
         let request = TopHeadlinesRequest(category)
         let response = try await client.asyncRequest(with: request)
         let processedObject = try processor.process(response, into: RemoteHeadlines.self)
@@ -38,7 +39,8 @@ extension NewsRepository: TopHeadlinesRepository {
 }
 
 extension NewsRepository: SearchNewsRepository {
-    func search(for query: String) async throws -> Result<[Article], RequestError> {
+    /// Runs in the background, so decoding and mapping never block the main thread.
+    @concurrent func search(for query: String) async throws -> Result<[Article], RequestError> {
         let request = SearchRequest(query)
         let response = try await client.asyncRequest(with: request)
         let processedObject = try processor.process(response, into: RemoteHeadlines.self)
