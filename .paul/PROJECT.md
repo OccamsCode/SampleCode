@@ -25,7 +25,7 @@ Clear, well-explained code comes before extra features.
 | Type | Application |
 | Version | 1.0 in Xcode; latest git tag is 0.2.0 |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-16 |
+| Last Updated | 2026-12-17 |
 
 ## Requirements
 
@@ -41,6 +41,8 @@ Clear, well-explained code comes before extra features.
 
 - [x] All core features above
 - [x] Older responses no longer replace newer ones, and saved bookmarks are no longer lost (PR 45)
+- [x] Full concurrency checking on, and UI models fully on the main actor — Phase 1 (PR 46)
+- [x] Article dates correct in every region, and saved search history no longer lost — Phase 1 (PR 47)
 
 ### Active (In Progress)
 
@@ -87,10 +89,11 @@ None yet.
 
 | Decision | Rationale | Date | Status |
 |----------|-----------|------|--------|
-| Code is nonisolated by default, with `@MainActor` only on UI models | Keeps non-UI work off the main actor, and makes isolation visible | 2026-12-16 | Recommended in discovery; confirm when planning |
+| Code is nonisolated by default, with `@MainActor` only on UI models | Keeps non-UI work off the main actor, and makes isolation visible | 2026-12-16 | Active since phase 1: UI models are `@MainActor` as whole types |
 | Replace Injection with initialiser injection | Injection relies on mutable global state, which Swift 6 rejects | 2026-12-16 | Recommended in discovery; confirm when planning |
 | Remove Swifter | No code uses it | 2026-12-16 | Active |
 | Third-party frameworks allowed with justification | Replaces the README's outright ban | 2026-12-16 | Active |
+| Read API dates as ISO 8601 | A `DateFormatter` used the device's calendar, so dates were wrong in some regions | 2026-12-17 | Active |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
 
@@ -98,8 +101,8 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Swift 6 mode | All three targets, no concurrency warnings | Swift 5; nine problems found | Not started |
-| Unit tests | All passing | 29 of 29 | On track |
+| Swift 6 mode | All three targets, no concurrency warnings | Swift 5 with full checking; 6 warnings left | In progress |
+| Unit tests | All passing | 34 of 34 | On track |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | True, but untested | At risk |
 | CI | Build and tests pass on every PR | Turned off the week of 2026-12-15 | At risk |
@@ -109,12 +112,12 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Layer | Technology | Notes |
 |-------|------------|-------|
 | UI | SwiftUI | iOS 17+ |
-| Language | Swift 5 mode | Moving to Swift 6 |
+| Language | Swift 5 mode, full concurrency checking | Moving to Swift 6 |
 | Networking | Poppify 1.1.0 | The author's package |
 | Dependencies | Injection 0.1.0 | The author's package; due to be removed |
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
-| Tests | XCTest | 29 unit tests, no UI tests yet |
+| Tests | XCTest | 34 unit tests, no UI tests yet |
 | CI | GitHub Actions | Build workflow off this week |
 
 ## Specialized Flows
@@ -133,4 +136,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-16*
+*Last updated: 2026-12-17 after Phase 1*
