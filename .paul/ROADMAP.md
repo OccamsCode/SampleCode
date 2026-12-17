@@ -38,7 +38,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 **Scope:** Also fix article dates in regions with other calendars, and stop search history being overwritten before it loads.
 
 **Plans:**
-- [ ] 01-01: Turn on full checking, and put the UI models on the main actor
+- [x] 01-01: Turn on full checking, and put the UI models on the main actor
 - [ ] 01-02: Fix article dates and search history
 
 ### Phase 2: Dependencies without global state
