@@ -44,6 +44,7 @@ Clear, well-explained code comes before extra features.
 - [x] Full concurrency checking on, and UI models fully on the main actor — Phase 1 (PR 46)
 - [x] Article dates correct in every region, and saved search history no longer lost — Phase 1 (PR 47)
 - [x] Dependencies passed through initialisers; Injection and Swifter removed; no concurrency warnings — Phase 2 (PR 48)
+- [x] Decoding kept off the main thread with `@concurrent` and a test; Approachable Concurrency on — Phase 3 (PR 49)
 
 ### Active (In Progress)
 
@@ -95,6 +96,7 @@ None yet.
 | Remove Swifter | No code uses it | 2026-12-16 | Done in phase 2 |
 | Third-party frameworks allowed with justification | Replaces the README's outright ban | 2026-12-16 | Active |
 | Store `Sendable` values and build Poppify types on demand | Avoids `@preconcurrency`, so the compiler checks everything | 2026-12-17 | Active |
+| Mark the repository's methods `@concurrent`, not the protocols | Decoding stays in the background whatever the settings; doubles choose for themselves | 2026-12-17 | Active |
 | Read API dates as ISO 8601 | A `DateFormatter` used the device's calendar, so dates were wrong in some regions | 2026-12-17 | Active |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
@@ -103,10 +105,10 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Swift 6 mode | All three targets, no concurrency warnings | Swift 5 with full checking; no warnings | In progress |
-| Unit tests | All passing | 35 of 35 | On track |
+| Swift 6 mode | All three targets, no concurrency warnings | Swift 5 with full checking and Approachable Concurrency; no warnings | In progress |
+| Unit tests | All passing | 37 of 37 | On track |
 | Code coverage | Over 65% | Not measured recently | Unknown |
-| Non-UI work off the main actor | Decoding and file access, protected by a test | True, but untested | At risk |
+| Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor | On track |
 | CI | Build and tests pass on every PR | Turned off the week of 2026-12-15 | At risk |
 
 ## Tech Stack / Tools
@@ -114,12 +116,12 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Layer | Technology | Notes |
 |-------|------------|-------|
 | UI | SwiftUI | iOS 17+ |
-| Language | Swift 5 mode, full concurrency checking | Moving to Swift 6 |
+| Language | Swift 5 mode, full concurrency checking, Approachable Concurrency | Moving to Swift 6 |
 | Networking | Poppify 1.1.0 | The author's package |
 | Dependencies | Initialisers | Created once in `OCNApp` |
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
-| Tests | XCTest | 35 unit tests, no UI tests yet |
+| Tests | XCTest | 37 unit tests, no UI tests yet |
 | CI | GitHub Actions | Build workflow off this week |
 
 ## Specialized Flows
@@ -138,4 +140,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-17 after Phase 2*
+*Last updated: 2026-12-17 after Phase 3*
