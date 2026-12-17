@@ -11,24 +11,8 @@ import XCTest
 
 final class SearchRepositoryTests: XCTestCase {
 
-    var sut: SearchNewsRepository!
-    private var client: MockClient!
-
-    override func setUp() {
-        client = MockClient()
-        let repo = NewsRepository()
-        repo.client = client
-        sut = repo
-    }
-
-    override func tearDown() {
-        client = nil
-        sut = nil
-    }
-
     func test_ClientThrowsError_RepositoryThrowsError() async {
-
-        client.error = MockError.err
+        let sut = NewsRepository(client: MockClient(error: .err))
 
         do {
             _ = try await sut.search(for: "Tesla")
@@ -41,8 +25,7 @@ final class SearchRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsUnauthorised_RepositoryThrowsStatusCode() async {
-
-        client.statusCode = 401
+        let sut = NewsRepository(client: MockClient(statusCode: 401))
 
         do {
             _ = try await sut.search(for: "Tesla")
@@ -55,8 +38,7 @@ final class SearchRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsInvalidData_RepositoryThrowsDecodeError() async {
-
-        client.data = Data("invalid".utf8)
+        let sut = NewsRepository(client: MockClient(data: Data("invalid".utf8)))
 
         do {
             _ = try await sut.search(for: "Tesla")
@@ -69,8 +51,7 @@ final class SearchRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsData_RepositoryReturnsData() async throws {
-
-        client.data = MockResponse.headlines
+        let sut = NewsRepository(client: MockClient(data: MockResponse.headlines))
 
         guard case let .success(result) = try await sut.search(for: "Tesla") else {
             return XCTFail("Success enum is not returned")

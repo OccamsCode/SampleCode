@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct OCNApp: App {
+    private let repository = NewsRepository(client: NewsClient.fromInfoPlist())
+
     var body: some Scene {
         WindowGroup {
-            RootContentView()
+            RootContentView(repository: repository)
         }
     }
 }

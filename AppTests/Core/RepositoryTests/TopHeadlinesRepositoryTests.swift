@@ -11,24 +11,8 @@ import XCTest
 
 final class TopHeadlinesRepositoryTests: XCTestCase {
 
-    var sut: TopHeadlinesRepository!
-    private var client: MockClient!
-
-    override func setUp() {
-        client = MockClient()
-        let repo = NewsRepository()
-        repo.client = client
-        sut = repo
-    }
-
-    override func tearDown() {
-        client = nil
-        sut = nil
-    }
-
     func test_ClientThrowsError_RepositoryThrowsError() async {
-
-        client.error = MockError.err
+        let sut = NewsRepository(client: MockClient(error: .err))
 
         do {
             _ = try await sut.fetchTopHeadlines(inCategory: .general)
@@ -41,8 +25,7 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsUnauthorised_RepositoryThrowsStatusCode() async {
-
-        client.statusCode = 401
+        let sut = NewsRepository(client: MockClient(statusCode: 401))
 
         do {
             _ = try await sut.fetchTopHeadlines(inCategory: .general)
@@ -55,8 +38,7 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsInvalidData_RepositoryThrowsDecodeError() async {
-
-        client.data = Data("invalid".utf8)
+        let sut = NewsRepository(client: MockClient(data: Data("invalid".utf8)))
 
         do {
             _ = try await sut.fetchTopHeadlines(inCategory: .general)
@@ -69,8 +51,7 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsData_RepositoryReturnsData() async throws {
-
-        client.data = MockResponse.headlines
+        let sut = NewsRepository(client: MockClient(data: MockResponse.headlines))
 
         guard case let .success(result) = try await sut.fetchTopHeadlines(inCategory: .general) else {
             return XCTFail("Success enum is not returned")
@@ -79,9 +60,7 @@ final class TopHeadlinesRepositoryTests: XCTestCase {
     }
 
     func test_ClientReturnsOtherSuccessStatus_RepositoryReturnsData() async throws {
-
-        client.statusCode = 203
-        client.data = MockResponse.headlines
+        let sut = NewsRepository(client: MockClient(data: MockResponse.headlines, statusCode: 203))
 
         guard case let .success(result) = try await sut.fetchTopHeadlines(inCategory: .general) else {
             return XCTFail("Success enum is not returned")
