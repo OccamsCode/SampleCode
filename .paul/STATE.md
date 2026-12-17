@@ -11,26 +11,26 @@ about: "Occam News"
 See: .paul/PROJECT.md (updated 2026-12-17)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** v0.3 Swift 6 Migration, phase 3
+**Current focus:** v0.3 Swift 6 Migration, phase 4
 
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 3 of 6 (Background work on purpose)
-Plan: 03-01 applied, PR open
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-17 21:21 — Applied plan 03-01, PR open
+Phase: 4 of 6 (Swift 6 mode)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-17 21:30 — Phase 3 complete, transitioned to phase 4
 
 Progress:
-- Milestone: [███░░░░░░░] 33% (2 of 6 phases)
-- Phase 3: [░░░░░░░░░░] 0%
+- Milestone: [█████░░░░░] 50% (3 of 6 phases)
+- Phase 4: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [Applied, ready for UNIFY]
+  ○        ○        ○     [Ready for first PLAN of phase 4]
 ```
 
 ## Accumulated Context
@@ -40,6 +40,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Decision | Phase | Impact |
 |----------|-------|--------|
 | Add `@concurrent` before turning on Approachable Concurrency | 3 | Otherwise decoding silently moves to the main thread |
+| Phase 3: `@concurrent` goes on implementations, with a test run under Approachable Concurrency | 3 | Off-main work is stated in code and guarded |
 | Never commit to `main` | All | Create a branch before any commit, including PAUL's own |
 | Phase 1: UI models are `@MainActor` as whole types, with no `nonisolated` members | 1 | New UI models follow the same shape |
 | Phase 1: leave warnings visible, never silence them | 1 | Fix causes, not symptoms |
@@ -76,16 +77,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/concurrent-decoding (PR open)
+Branch: refactor/concurrent-decoding (PR 49, open)
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-17 21:21
-Stopped at: Plan 03-01 applied, PR open
-Next action: /paul:unify .paul/phases/03-background-work-on-purpose/03-01-PLAN.md
-Resume file: .paul/phases/03-background-work-on-purpose/03-01-PLAN.md
+Last session: 2026-12-17 21:30
+Stopped at: Phase 3 complete, ready to plan phase 4
+Next action: Merge PR 49, then /paul:plan for phase 4
+Resume file: .paul/phases/03-background-work-on-purpose/03-01-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*
