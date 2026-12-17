@@ -23,7 +23,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Full checking and main-actor models | 2/2 | ✅ Complete | 2026-12-17 |
-| 2 | Dependencies without global state | 1 | Planning | - |
+| 2 | Dependencies without global state | 1 | In progress | - |
 | 3 | Background work on purpose | TBD | Not started | - |
 | 4 | Swift 6 mode | TBD | Not started | - |
 | 5 | Sendable in Poppify | TBD | Not started | - |
