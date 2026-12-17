@@ -17,20 +17,20 @@ See: .paul/PROJECT.md (updated 2026-12-16)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 1 of 6 (Full checking and main-actor models) — In progress
-Plan: 01-01 applied, awaiting UNIFY (01-02 drafted to follow it)
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-16 22:35 — Applied .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md: 3 of 3 tasks passed
+Plan: 01-01 complete (PR 46 open); 01-02 drafted, starts after PR 46 merges
+Status: Loop closed, ready for next PLAN
+Last activity: 2026-12-17 16:56 — Closed plan 01-01: 4 of 4 criteria passed
 
 Progress:
 - Milestone: [░░░░░░░░░░] 0%
-- Phase 1: [░░░░░░░░░░] 0%
+- Phase 1: [█████░░░░░] 50%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [Applied, ready for UNIFY]
+  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
 ```
 
 ## Accumulated Context
@@ -51,6 +51,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | `PlistStore.load()` hides read errors, so one unreadable file can be overwritten | Phase 1 | S | After phase 2 |
 | Turn CI's build workflow back on | Before init | S | After the week of 2026-12-15 |
 
+### Skill Audit (Phase 1)
+
+| Expected | Invoked | Notes |
+|----------|---------|-------|
+| /swift-code-review (01-01) | Partly | Context script and concurrency reference used; no written report |
+
 ### Blockers/Concerns
 
 | Blocker | Impact | Resolution Path |
@@ -59,10 +65,10 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-12-16 22:35
-Stopped at: Plan 01-01 applied
-Next action: Run /paul:unify .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md
-Resume file: .paul/phases/01-full-checking-main-actor-models/01-01-PLAN.md
+Last session: 2026-12-17 16:56
+Stopped at: Plan 01-01 loop closed
+Next action: Merge PR 46, then review plan 01-02 and run /paul:apply on it
+Resume file: .paul/phases/01-full-checking-main-actor-models/01-01-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*

@@ -18,17 +18,15 @@ phases = 6
 number = 1
 name = "Full checking and main-actor models"
 status = "in_progress"
-plans_completed = 0
+plans_completed = 1
 
 [loop]
-position = "APPLY"
-plan = "01-01"
-plan_path = "phases/01-full-checking-main-actor-models/01-01-PLAN.md"
+position = "IDLE"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 0
+total_plans = 1
 total_phases = 0
-last_activity = "2026-12-16T22:35:44+00:00"
+last_activity = "2026-12-17T16:56:48+00:00"
