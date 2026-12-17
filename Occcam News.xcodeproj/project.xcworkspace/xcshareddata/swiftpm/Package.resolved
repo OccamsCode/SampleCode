@@ -1,15 +1,5 @@
 {
-  "originHash" : "88069c9a7c0ba014de689c74155ad0eb98cbe3a815e34f38bff6df121dbc5970",
   "pins" : [
-    {
-      "identity" : "injection",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/OccamsCode/Injection",
-      "state" : {
-        "revision" : "b80033a62517093671e17122aba1b07476e357f2",
-        "version" : "0.1.0"
-      }
-    },
     {
       "identity" : "poppify",
       "kind" : "remoteSourceControl",
@@ -17,15 +7,6 @@
       "state" : {
         "revision" : "8c0503b8b2c50db6e931fe90b7793d77f268b4f4",
         "version" : "1.1.0"
-      }
-    },
-    {
-      "identity" : "swifter",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/httpswift/swifter.git",
-      "state" : {
-        "revision" : "9483a5d459b45c3ffd059f7b55f9638e268632fd",
-        "version" : "1.5.0"
       }
     }
   ],

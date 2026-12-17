@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BA3A76D72AEA7E7800F0F2D3 /* Injection in Frameworks */ = {isa = PBXBuildFile; productRef = BA3A76D62AEA7E7800F0F2D3 /* Injection */; };
-		BAA2B721293FF5F000FB0034 /* Swifter in Frameworks */ = {isa = PBXBuildFile; productRef = BAA2B720293FF5F000FB0034 /* Swifter */; };
 		BAF1D4DC2A93DE0000C93976 /* Poppify in Frameworks */ = {isa = PBXBuildFile; productRef = BAF1D4DB2A93DE0000C93976 /* Poppify */; };
 /* End PBXBuildFile section */
 
@@ -82,9 +80,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BA3A76D72AEA7E7800F0F2D3 /* Injection in Frameworks */,
 				BAF1D4DC2A93DE0000C93976 /* Poppify in Frameworks */,
-				BAA2B721293FF5F000FB0034 /* Swifter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,9 +144,7 @@
 			);
 			name = "Occcam News";
 			packageProductDependencies = (
-				BAA2B720293FF5F000FB0034 /* Swifter */,
 				BAF1D4DB2A93DE0000C93976 /* Poppify */,
-				BA3A76D62AEA7E7800F0F2D3 /* Injection */,
 			);
 			productName = "Occcam News";
 			productReference = BA1F37A325DA9CEF007CC963 /* Occcam News.app */;
@@ -230,9 +224,7 @@
 			);
 			mainGroup = BA1F379A25DA9CEE007CC963;
 			packageReferences = (
-				BAA2B71F293FF5F000FB0034 /* XCRemoteSwiftPackageReference "swifter" */,
 				BAF1D4DA2A93DE0000C93976 /* XCRemoteSwiftPackageReference "Poppify" */,
-				BA3A76D52AEA7E7800F0F2D3 /* XCRemoteSwiftPackageReference "Injection" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BA1F37A425DA9CEF007CC963 /* Products */;
@@ -634,22 +626,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		BA3A76D52AEA7E7800F0F2D3 /* XCRemoteSwiftPackageReference "Injection" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/OccamsCode/Injection";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.1.0;
-			};
-		};
-		BAA2B71F293FF5F000FB0034 /* XCRemoteSwiftPackageReference "swifter" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/httpswift/swifter.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
-		};
 		BAF1D4DA2A93DE0000C93976 /* XCRemoteSwiftPackageReference "Poppify" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/OccamsCode/Poppify";
@@ -661,16 +637,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		BA3A76D62AEA7E7800F0F2D3 /* Injection */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = BA3A76D52AEA7E7800F0F2D3 /* XCRemoteSwiftPackageReference "Injection" */;
-			productName = Injection;
-		};
-		BAA2B720293FF5F000FB0034 /* Swifter */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = BAA2B71F293FF5F000FB0034 /* XCRemoteSwiftPackageReference "swifter" */;
-			productName = Swifter;
-		};
 		BAF1D4DB2A93DE0000C93976 /* Poppify */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = BAF1D4DA2A93DE0000C93976 /* XCRemoteSwiftPackageReference "Poppify" */;
