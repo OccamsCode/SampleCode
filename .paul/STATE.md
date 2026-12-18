@@ -11,15 +11,15 @@ about: "Occam News"
 See: .paul/PROJECT.md (updated 2026-12-18)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** v0.3 Swift 6 Migration, phase 5 (optional) or 6
+**Current focus:** v0.3 Swift 6 Migration, phase 5
 
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 5 of 6 (Sendable in Poppify), optional
-Plan: Not started
-Status: Ready to plan; decide whether to do phase 5 or go to phase 6
-Last activity: 2026-12-18 19:41 — Phase 4 complete, transitioned to phase 5
+Phase: 5 of 6 (Sendable in Poppify) — Planning
+Plan: 05-01 and 05-02 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-18 19:50 — Created plans 05-01 and 05-02
 
 Progress:
 - Milestone: [███████░░░] 67% (4 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Ready for the next PLAN]
+  ✓        ○        ○     [Plans created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -58,6 +58,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
+| Poppify: three commits on the local branch `fix/ai-suggested-fixes` aren't on GitHub. One fixes a query-item secret being dropped when a request has no parameters | Phase 5 | S | After phase 5 |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
 ### Skill Audit
@@ -80,16 +81,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/swift-6-mode (PR 50, open)
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3)
+Branch: main; phase 5 will use feature/sendable-value-types in Poppify, then refactor/poppify-1.2 here
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 19:41
-Stopped at: Phase 4 complete
-Next action: Merge PR 50, then choose phase 5 or 6 and run /paul:plan
-Resume file: .paul/phases/04-swift-6-mode/04-01-SUMMARY.md
+Last session: 2026-12-18 19:50
+Stopped at: Plans 05-01 and 05-02 created
+Next action: Review and approve the plans, then run /paul:apply .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
+Resume file: .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*
