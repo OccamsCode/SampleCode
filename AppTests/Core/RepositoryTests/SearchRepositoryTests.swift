@@ -31,7 +31,7 @@ final class SearchRepositoryTests: XCTestCase {
             _ = try await sut.search(for: "Tesla")
             XCTFail("Expected an error to be thrown")
         } catch {
-            guard case RequestError.unhandledStatusCode(401) = error else {
+            guard case NewsError.unhandledStatusCode(401) = error else {
                 return XCTFail("Unexpected error: \(error)")
             }
         }
@@ -44,7 +44,7 @@ final class SearchRepositoryTests: XCTestCase {
             _ = try await sut.search(for: "Tesla")
             XCTFail("Expected an error to be thrown")
         } catch {
-            guard case RequestError.decode(error: is DecodingError) = error else {
+            guard case NewsError.decode(error: is DecodingError) = error else {
                 return XCTFail("Unexpected error: \(error)")
             }
         }
