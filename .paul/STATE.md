@@ -19,7 +19,7 @@ Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 5 of 6 (Sendable in Poppify)
 Plan: 05-01 in progress; 05-02 approved, waits for Poppify 1.2.0
 Status: APPLY paused at the release decision
-Last activity: 2026-12-18 20:03 — Opened the Poppify PR
+Last activity: 2026-12-18 21:01 — Merged both Poppify PRs
 
 Progress:
 - Milestone: [███████░░░] 67% (4 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ◐        ○     [05-01: waiting for approval to merge and release]
+  ✓        ◐        ○     [05-01: merged, waiting for approval to release]
 ```
 
 ## Accumulated Context
@@ -47,6 +47,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 2: dependencies are passed through initialisers, created once in `OCNApp` | 2 | No global dependency state; tests build what they need |
 | Phase 2: store `Sendable` values and build Poppify types on demand | 2 | No `@preconcurrency`; phase 5 is optional |
 | Phase 4: Swift 6 mode is set once, at project level | 4 | New targets inherit it; concurrency mistakes fail the build |
+| Phase 5: Poppify's `fix/ai-suggested-fixes` goes into 1.2.0, merged before the `Sendable` change | 5 | 1.2.0 also fixes dropped query-item secrets and path joining, and adds `headerPrecedence` to the clients |
 
 ### Deferred Issues
 
@@ -58,7 +59,6 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
-| Poppify: three commits on the local branch `fix/ai-suggested-fixes` aren't on GitHub. One fixes a query-item secret being dropped when a request has no parameters | Phase 5 | S | After phase 5 |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
 ### Skill Audit
@@ -82,15 +82,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/poppify-1.2 here; feature/sendable-value-types in Poppify (OccamsCode/Poppify PR 13, open)
+Branch: refactor/poppify-1.2 here; Poppify's main has OccamsCode/Poppify PRs 14 and 13, merged in that order
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 20:03
+Last session: 2026-12-18 21:01
 Stopped at: Plan 05-01, release decision
-Next action: Approve or hold merging OccamsCode/Poppify PR 13 and releasing 1.2.0
+Next action: Approve or hold releasing Poppify 1.2.0
 Resume file: .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
 
 ---
