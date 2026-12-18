@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-12-18)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 5 of 6 (Sendable in Poppify)
-Plan: 05-01 in progress; 05-02 approved, waits for Poppify 1.2.0
-Status: APPLY paused at the release decision
-Last activity: 2026-12-18 21:01 — Merged both Poppify PRs
+Plan: 05-01 applied; 05-02 approved, ready after 05-01's UNIFY
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-18 21:52 — Released Poppify 1.2.0
 
 Progress:
 - Milestone: [███████░░░] 67% (4 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ◐        ○     [05-01: merged, waiting for approval to release]
+  ✓        ✓        ○     [05-01 applied: Poppify 1.2.0 released]
 ```
 
 ## Accumulated Context
@@ -88,9 +88,9 @@ Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 21:01
-Stopped at: Plan 05-01, release decision
-Next action: Approve or hold releasing Poppify 1.2.0
+Last session: 2026-12-18 21:52
+Stopped at: Plan 05-01 applied
+Next action: Run /paul:unify .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
 Resume file: .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
 
 ---

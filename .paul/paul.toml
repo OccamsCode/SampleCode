@@ -21,7 +21,7 @@ status = "planning"
 plans_completed = 0
 
 [loop]
-position = "PLAN"
+position = "APPLY"
 plan = "05-01"
 plan_path = "phases/05-sendable-in-poppify/05-01-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 5
 total_phases = 4
-last_activity = "2026-12-18T19:50:55+00:00"
+last_activity = "2026-12-18T21:52:43Z"
