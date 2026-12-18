@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-12-18)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 5 of 6 (Sendable in Poppify)
-Plan: 05-01 complete; 05-02 approved, in progress
-Status: APPLY in progress
-Last activity: 2026-12-18 22:11 — Closed plan 05-01
+Plan: 05-01 complete; 05-02 applied
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-18 22:26 — Applied plan 05-02
 
 Progress:
 - Milestone: [███████░░░] 67% (4 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ◐        ○     [05-01 complete; applying 05-02]
+  ✓        ✓        ○     [05-02 applied, PR open]
 ```
 
 ## Accumulated Context
@@ -74,6 +74,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /swift-code-review (03-01) | ✓ | Written report: approve |
 | /swift-code-review (04-01) | ✓ | Written report: approve |
 | /swift-code-review (05-01) | ✓ | Written report: approve |
+| /mattpocock-skills:tdd (05-02) | ✓ | Red then green for each test |
+| /swift-code-review (05-02) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
@@ -89,10 +91,10 @@ Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 22:11
-Stopped at: Plan 05-01 complete
-Next action: Apply .paul/phases/05-sendable-in-poppify/05-02-PLAN.md
-Resume file: .paul/phases/05-sendable-in-poppify/05-01-SUMMARY.md
+Last session: 2026-12-18 22:26
+Stopped at: Plan 05-02 applied
+Next action: Run /paul:unify .paul/phases/05-sendable-in-poppify/05-02-PLAN.md
+Resume file: .paul/phases/05-sendable-in-poppify/05-02-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*
