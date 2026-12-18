@@ -17,20 +17,20 @@ See: .paul/PROJECT.md (updated 2026-12-18)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 5 of 6 (Sendable in Poppify)
-Plan: 05-01 applied; 05-02 approved, ready after 05-01's UNIFY
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-18 21:52 — Released Poppify 1.2.0
+Plan: 05-01 complete; 05-02 approved, in progress
+Status: APPLY in progress
+Last activity: 2026-12-18 22:11 — Closed plan 05-01
 
 Progress:
 - Milestone: [███████░░░] 67% (4 of 6 phases)
-- Phase 5: [░░░░░░░░░░] 0%
+- Phase 5: [█████░░░░░] 50%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [05-01 applied: Poppify 1.2.0 released]
+  ✓        ◐        ○     [05-01 complete; applying 05-02]
 ```
 
 ## Accumulated Context
@@ -59,6 +59,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
+| Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
 ### Skill Audit
@@ -88,10 +89,10 @@ Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 21:52
-Stopped at: Plan 05-01 applied
-Next action: Run /paul:unify .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
-Resume file: .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
+Last session: 2026-12-18 22:11
+Stopped at: Plan 05-01 complete
+Next action: Apply .paul/phases/05-sendable-in-poppify/05-02-PLAN.md
+Resume file: .paul/phases/05-sendable-in-poppify/05-01-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*

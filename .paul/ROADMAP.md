@@ -26,7 +26,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 | 2 | Dependencies without global state | 1/1 | ✅ Complete | 2026-12-17 |
 | 3 | Background work on purpose | 1/1 | ✅ Complete | 2026-12-17 |
 | 4 | Swift 6 mode | 1/1 | ✅ Complete | 2026-12-18 |
-| 5 | Sendable in Poppify | 0/2 | Planning | - |
+| 5 | Sendable in Poppify | 1/2 | In progress | - |
 | 6 | Move to @Observable | TBD | Not started | - |
 
 ## Phase Details
@@ -73,7 +73,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 **Note:** Most of this work is in the Poppify repository. Phase 2 avoided `@preconcurrency import` by storing only plain values in `NewsClient`, so this phase is optional: it would let `NewsClient` store Poppify's environment instead of building it on demand.
 
 **Plans:**
-- [ ] 05-01: Make Poppify's value types `Sendable`, and release 1.2.0
+- [x] 05-01: Make Poppify's value types `Sendable`, and release 1.2.0
 - [ ] 05-02: Move the app to Poppify 1.2.0, with its own response errors
 
 ### Phase 6: Move to @Observable
