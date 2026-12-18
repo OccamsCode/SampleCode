@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-17)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 4 of 6 (Swift 6 mode) — Planning
-Plan: 04-01 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-18 16:56 — Created .paul/phases/04-swift-6-mode/04-01-PLAN.md
+Phase: 4 of 6 (Swift 6 mode)
+Plan: 04-01 applied, PR open
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-18 18:33 — Applied plan 04-01, PR open
 
 Progress:
 - Milestone: [█████░░░░░] 50% (3 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [Applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -56,6 +56,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | `PlistStore.load()` hides read errors, so one unreadable file can be overwritten | Phase 1 | S | Now unblocked |
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
+| Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
 ### Skill Audit
@@ -68,6 +69,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /swift-code-review (02-01) | ✓ | Written report: approve, in PR 48 |
 | /mattpocock-skills:tdd (03-01) | ✓ | Red then green for each test |
 | /swift-code-review (03-01) | ✓ | Written report: approve |
+| /swift-code-review (04-01) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
@@ -77,15 +79,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: main; phase 4 will use refactor/swift-6-mode
+Branch: refactor/swift-6-mode (PR open)
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 16:56
-Stopped at: Plan 04-01 created
-Next action: Review and approve the plan, then run /paul:apply .paul/phases/04-swift-6-mode/04-01-PLAN.md
+Last session: 2026-12-18 18:33
+Stopped at: Plan 04-01 applied, PR open
+Next action: /paul:unify .paul/phases/04-swift-6-mode/04-01-PLAN.md
 Resume file: .paul/phases/04-swift-6-mode/04-01-PLAN.md
 
 ---
