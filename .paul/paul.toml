@@ -17,11 +17,13 @@ phases = 6
 [phase]
 number = 4
 name = "Swift 6 mode"
-status = "not_started"
+status = "planning"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "PLAN"
+plan = "04-01"
+plan_path = "phases/04-swift-6-mode/04-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 3
-last_activity = "2026-12-17T21:30:11+00:00"
+last_activity = "2026-12-18T16:56:40+00:00"
