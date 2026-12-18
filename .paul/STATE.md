@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-17)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 4 of 6 (Swift 6 mode)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-17 21:30 — Phase 3 complete, transitioned to phase 4
+Phase: 4 of 6 (Swift 6 mode) — Planning
+Plan: 04-01 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-18 16:56 — Created .paul/phases/04-swift-6-mode/04-01-PLAN.md
 
 Progress:
 - Milestone: [█████░░░░░] 50% (3 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Ready for first PLAN of phase 4]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -56,7 +56,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | `PlistStore.load()` hides read errors, so one unreadable file can be overwritten | Phase 1 | S | Now unblocked |
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
-| Turn CI's build workflow back on | Before init | S | After the week of 2026-12-15 |
+| Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
 ### Skill Audit
 
@@ -77,16 +77,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/concurrent-decoding (PR 49, open)
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2)
+Branch: main; phase 4 will use refactor/swift-6-mode
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-17 21:30
-Stopped at: Phase 3 complete, ready to plan phase 4
-Next action: Merge PR 49, then /paul:plan for phase 4
-Resume file: .paul/phases/03-background-work-on-purpose/03-01-SUMMARY.md
+Last session: 2026-12-18 16:56
+Stopped at: Plan 04-01 created
+Next action: Review and approve the plan, then run /paul:apply .paul/phases/04-swift-6-mode/04-01-PLAN.md
+Resume file: .paul/phases/04-swift-6-mode/04-01-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*

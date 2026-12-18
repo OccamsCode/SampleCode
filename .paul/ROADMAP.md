@@ -25,7 +25,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 | 1 | Full checking and main-actor models | 2/2 | ✅ Complete | 2026-12-17 |
 | 2 | Dependencies without global state | 1/1 | ✅ Complete | 2026-12-17 |
 | 3 | Background work on purpose | 1/1 | ✅ Complete | 2026-12-17 |
-| 4 | Swift 6 mode | TBD | Not started | - |
+| 4 | Swift 6 mode | 0/1 | Planning | - |
 | 5 | Sendable in Poppify | TBD | Not started | - |
 | 6 | Move to @Observable | TBD | Not started | - |
 
@@ -62,6 +62,9 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 **Goal:** All three targets build in Swift 6 mode with no concurrency warnings, and every screen has been tried.
 **Depends on:** Phase 3
+
+**Plans:**
+- [ ] 04-01: Switch to Swift 6 mode, and try every screen
 
 ### Phase 5: Sendable in Poppify
 
