@@ -25,7 +25,7 @@ Clear, well-explained code comes before extra features.
 | Type | Application |
 | Version | 1.0 in Xcode; latest git tag is 0.2.0 |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-17 |
+| Last Updated | 2026-12-18 |
 
 ## Requirements
 
@@ -45,6 +45,7 @@ Clear, well-explained code comes before extra features.
 - [x] Article dates correct in every region, and saved search history no longer lost — Phase 1 (PR 47)
 - [x] Dependencies passed through initialisers; Injection and Swifter removed; no concurrency warnings — Phase 2 (PR 48)
 - [x] Decoding kept off the main thread with `@concurrent` and a test; Approachable Concurrency on — Phase 3 (PR 49)
+- [x] Swift 6 mode for all three targets, with no concurrency warnings — Phase 4 (PR 50)
 
 ### Active (In Progress)
 
@@ -53,7 +54,9 @@ None yet.
 ### Planned (Next)
 
 **This milestone: Swift 6 migration**
-- [ ] Swift 6 mode for all three targets, with no concurrency warnings
+- [x] Swift 6 mode for all three targets, with no concurrency warnings (phase 4)
+- [ ] Move the UI models to `@Observable` (phase 6)
+- [ ] Optional: make Poppify's types `Sendable` (phase 5)
 - [x] Replace the Injection package with initialiser injection (phase 2)
 - [x] Remove the unused Swifter package (phase 2)
 
@@ -77,7 +80,7 @@ None yet.
 
 ### Technical Constraints
 
-- Supports iOS 17 and later; needs Xcode 16 or later
+- Supports iOS 17 and later; needs Xcode 26 or later, because `@concurrent` is a Swift 6.2 feature
 - Third-party frameworks need a written justification, and mustn't conflict with the project's purpose of showing knowledge of Apple's own frameworks. The author's own packages are fine.
 - The API key stays out of git, in `Secrets.xcconfig`
 - New and refactored views follow the rules in `.claude/rules/`
@@ -97,6 +100,7 @@ None yet.
 | Third-party frameworks allowed with justification | Replaces the README's outright ban | 2026-12-16 | Active |
 | Store `Sendable` values and build Poppify types on demand | Avoids `@preconcurrency`, so the compiler checks everything | 2026-12-17 | Active |
 | Mark the repository's methods `@concurrent`, not the protocols | Decoding stays in the background whatever the settings; doubles choose for themselves | 2026-12-17 | Active |
+| Set Swift 6 mode once, at project level | Targets can't drift apart, and new ones inherit it | 2026-12-18 | Active |
 | Read API dates as ISO 8601 | A `DateFormatter` used the device's calendar, so dates were wrong in some regions | 2026-12-17 | Active |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
@@ -105,7 +109,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Swift 6 mode | All three targets, no concurrency warnings | Swift 5 with full checking and Approachable Concurrency; no warnings | In progress |
+| Swift 6 mode | All three targets, no concurrency warnings | All three targets in Swift 6 mode; no concurrency warnings | Achieved |
 | Unit tests | All passing | 37 of 37 | On track |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor | On track |
@@ -116,7 +120,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Layer | Technology | Notes |
 |-------|------------|-------|
 | UI | SwiftUI | iOS 17+ |
-| Language | Swift 5 mode, full concurrency checking, Approachable Concurrency | Moving to Swift 6 |
+| Language | Swift 6 mode, Approachable Concurrency | Nonisolated by default |
 | Networking | Poppify 1.1.0 | The author's package |
 | Dependencies | Initialisers | Created once in `OCNApp` |
 | Storage | Plist files | Bookmarks and search history |
@@ -140,4 +144,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-17 after Phase 3*
+*Last updated: 2026-12-18 after Phase 4*

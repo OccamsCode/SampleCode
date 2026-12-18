@@ -15,20 +15,18 @@ status = "in_progress"
 phases = 6
 
 [phase]
-number = 4
-name = "Swift 6 mode"
-status = "planning"
+number = 5
+name = "Sendable in Poppify"
+status = "not_started"
 plans_completed = 0
 
 [loop]
-position = "APPLY"
-plan = "04-01"
-plan_path = "phases/04-swift-6-mode/04-01-PLAN.md"
+position = "IDLE"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 4
-total_phases = 3
-last_activity = "2026-12-18T18:33:02+00:00"
+total_plans = 5
+total_phases = 4
+last_activity = "2026-12-18T19:41:18+00:00"
