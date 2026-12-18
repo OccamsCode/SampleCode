@@ -8,29 +8,29 @@ about: "Occam News"
 
 ## Project Reference
 
-See: .paul/PROJECT.md (updated 2026-12-17)
+See: .paul/PROJECT.md (updated 2026-12-18)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** v0.3 Swift 6 Migration, phase 4
+**Current focus:** v0.3 Swift 6 Migration, phase 5 (optional) or 6
 
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 4 of 6 (Swift 6 mode)
-Plan: 04-01 applied, PR open
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-18 18:33 — Applied plan 04-01, PR open
+Phase: 5 of 6 (Sendable in Poppify), optional
+Plan: Not started
+Status: Ready to plan; decide whether to do phase 5 or go to phase 6
+Last activity: 2026-12-18 19:41 — Phase 4 complete, transitioned to phase 5
 
 Progress:
-- Milestone: [█████░░░░░] 50% (3 of 6 phases)
-- Phase 4: [░░░░░░░░░░] 0%
+- Milestone: [███████░░░] 67% (4 of 6 phases)
+- Phase 5: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [Applied, ready for UNIFY]
+  ○        ○        ○     [Ready for the next PLAN]
 ```
 
 ## Accumulated Context
@@ -46,6 +46,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 1: leave warnings visible, never silence them | 1 | Fix causes, not symptoms |
 | Phase 2: dependencies are passed through initialisers, created once in `OCNApp` | 2 | No global dependency state; tests build what they need |
 | Phase 2: store `Sendable` values and build Poppify types on demand | 2 | No `@preconcurrency`; phase 5 is optional |
+| Phase 4: Swift 6 mode is set once, at project level | 4 | New targets inherit it; concurrency mistakes fail the build |
 
 ### Deferred Issues
 
@@ -79,16 +80,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/swift-6-mode (PR open)
+Branch: refactor/swift-6-mode (PR 50, open)
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 18:33
-Stopped at: Plan 04-01 applied, PR open
-Next action: /paul:unify .paul/phases/04-swift-6-mode/04-01-PLAN.md
-Resume file: .paul/phases/04-swift-6-mode/04-01-PLAN.md
+Last session: 2026-12-18 19:41
+Stopped at: Phase 4 complete
+Next action: Merge PR 50, then choose phase 5 or 6 and run /paul:plan
+Resume file: .paul/phases/04-swift-6-mode/04-01-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*
