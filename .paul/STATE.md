@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-18)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 5 of 6 (Sendable in Poppify) — Planning
-Plan: 05-01 and 05-02 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-18 19:50 — Created plans 05-01 and 05-02
+Phase: 5 of 6 (Sendable in Poppify)
+Plan: 05-01 in progress; 05-02 approved, waits for Poppify 1.2.0
+Status: APPLY paused at the release decision
+Last activity: 2026-12-18 20:03 — Opened the Poppify PR
 
 Progress:
 - Milestone: [███████░░░] 67% (4 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plans created, awaiting approval]
+  ✓        ◐        ○     [05-01: waiting for approval to merge and release]
 ```
 
 ## Accumulated Context
@@ -72,6 +72,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /mattpocock-skills:tdd (03-01) | ✓ | Red then green for each test |
 | /swift-code-review (03-01) | ✓ | Written report: approve |
 | /swift-code-review (04-01) | ✓ | Written report: approve |
+| /swift-code-review (05-01) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
@@ -81,15 +82,15 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: main; phase 5 will use feature/sendable-value-types in Poppify, then refactor/poppify-1.2 here
+Branch: refactor/poppify-1.2 here; feature/sendable-value-types in Poppify (OccamsCode/Poppify PR 13, open)
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 19:50
-Stopped at: Plans 05-01 and 05-02 created
-Next action: Review and approve the plans, then run /paul:apply .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
+Last session: 2026-12-18 20:03
+Stopped at: Plan 05-01, release decision
+Next action: Approve or hold merging OccamsCode/Poppify PR 13 and releasing 1.2.0
 Resume file: .paul/phases/05-sendable-in-poppify/05-01-PLAN.md
 
 ---
