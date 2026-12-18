@@ -10,23 +10,20 @@ import Poppify
 
 /// Sends requests to the GNews API.
 ///
-/// It stores only `Sendable` values, so it can be shared across tasks. Poppify's own types aren't
-/// `Sendable` yet, so the environment is built from the key whenever it's needed.
+/// It stores only `Sendable` values, so it can be shared across tasks.
 struct NewsClient: AsyncHTTPClient, Sendable {
-    private let apiKey: String
+    private let info: EnvironmentInfo
     private let session: any AsyncURLSessionType & Sendable
 
     init(apiKey: String, session: any AsyncURLSessionType & Sendable = URLSession.shared) {
-        self.apiKey = apiKey
+        self.info = EnvironmentInfo(scheme: .secure,
+                                    endpoint: "gnews.io",
+                                    secret: .queryItem(URLQueryItem(name: "apikey", value: apiKey)))
         self.session = session
     }
 
-    var environment: EnvironmentType {
-        EnvironmentInfo(scheme: .secure,
-                        endpoint: "gnews.io",
-                        additionalHeaders: [:],
-                        secret: .queryItem(URLQueryItem(name: "apikey", value: apiKey)))
-    }
+    /// Poppify asks for an `EnvironmentType`, so the stored value is returned through this property.
+    var environment: EnvironmentType { info }
 
     var urlSession: AsyncURLSessionType { session }
 }
