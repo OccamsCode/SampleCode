@@ -64,13 +64,13 @@ struct HeadlinesResponseProcessor: ResponseProcessor {
     ) throws -> T where T: Decodable {
         let statusCode = clientResponse.httpURLResponse.statusCode
         guard (200...299).contains(statusCode) else {
-            throw RequestError.unhandledStatusCode(statusCode)
+            throw NewsError.unhandledStatusCode(statusCode)
         }
 
         do {
             return try JSONDecoder().decode(type, from: clientResponse.data)
         } catch {
-            throw RequestError.decode(error: error)
+            throw NewsError.decode(error: error)
         }
     }
 }
