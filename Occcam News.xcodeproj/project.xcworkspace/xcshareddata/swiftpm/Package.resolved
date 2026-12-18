@@ -1,12 +1,13 @@
 {
+  "originHash" : "7a9c5b2f3050095b3aa181280fc590b23b2f435356b348bfc807f6393797282e",
   "pins" : [
     {
       "identity" : "poppify",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/OccamsCode/Poppify",
       "state" : {
-        "revision" : "8c0503b8b2c50db6e931fe90b7793d77f268b4f4",
-        "version" : "1.1.0"
+        "revision" : "4a3c0b591fcf6d40b9b1c1f1dde372dd3655436b",
+        "version" : "1.2.0"
       }
     }
   ],

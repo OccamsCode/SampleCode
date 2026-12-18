@@ -17,16 +17,18 @@ phases = 6
 [phase]
 number = 5
 name = "Sendable in Poppify"
-status = "not_started"
-plans_completed = 0
+status = "in_progress"
+plans_completed = 1
 
 [loop]
-position = "IDLE"
+position = "APPLY"
+plan = "05-02"
+plan_path = "phases/05-sendable-in-poppify/05-02-PLAN.md"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 5
+total_plans = 6
 total_phases = 4
-last_activity = "2026-12-18T19:41:18+00:00"
+last_activity = "2026-12-18T22:26:17Z"
