@@ -21,7 +21,7 @@ status = "planning"
 plans_completed = 0
 
 [loop]
-position = "PLAN"
+position = "APPLY"
 plan = "04-01"
 plan_path = "phases/04-swift-6-mode/04-01-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 3
-last_activity = "2026-12-18T16:56:40+00:00"
+last_activity = "2026-12-18T18:33:02+00:00"
