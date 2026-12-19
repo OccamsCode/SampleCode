@@ -11,7 +11,7 @@ import Poppify
 struct NewsTabView: View {
 
     @State var observable: ArticleListViewObservable
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Binding var category: NewsCategory
 
     var body: some View {
         AsyncContentView(source: observable, loadingView: LoadingView()) {
@@ -20,11 +20,12 @@ struct NewsTabView: View {
             ArticleListView(articles: articles)
                 .navigationTitle(observable.selectedCategory.text)
                 .navigationBarItems(trailing:
-                    NavigationItemsView(selection: $observable.selectedCategory, buttonAction: observable.load)
+                    NavigationItemsView(selection: $category, buttonAction: observable.load)
                 )
-                .onChange(of: observable.selectedCategory) { _, _ in
-                    observable.load()
-                }
+        }
+        .onChange(of: category) { _, newCategory in
+            observable.selectedCategory = newCategory
+            observable.load()
         }
     }
 }
@@ -49,15 +50,18 @@ struct NewsTabView_Previews: PreviewProvider {
 
     static var previews: some View {
         NewsTabView(observable: ArticleListViewObservable(repository: PreviewRepo(),
-                                                          phase: .loading))
+                                                          phase: .loading),
+                    category: .constant(.general))
         .environment(ArticleBookmarkObservable(PreviewStore()))
             .previewDisplayName("Loading State")
         NewsTabView(observable: ArticleListViewObservable(repository: PreviewRepo(),
-                                                          phase: .success([.preview()])))
+                                                          phase: .success([.preview()])),
+                    category: .constant(.general))
             .previewDisplayName("Success State")
             .environment(ArticleBookmarkObservable(PreviewStore()))
         NewsTabView(observable: ArticleListViewObservable(repository: PreviewRepo(),
-                                                          phase: .failure(RequestError.invalidData)))
+                                                          phase: .failure(RequestError.invalidData)),
+                    category: .constant(.general))
             .previewDisplayName("Failed State")
             .environment(ArticleBookmarkObservable(PreviewStore()))
     }
