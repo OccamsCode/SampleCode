@@ -17,11 +17,11 @@ phases = 6
 [phase]
 number = 6
 name = "Move to @Observable"
-status = "planning"
+status = "in_progress"
 plans_completed = 0
 
 [loop]
-position = "PLAN"
+position = "APPLY"
 plan = "06-01"
 plan_path = "phases/06-move-to-observable/06-01-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 7
 total_phases = 5
-last_activity = "2026-12-19T14:27:36Z"
+last_activity = "2026-12-19T14:52:31Z"
