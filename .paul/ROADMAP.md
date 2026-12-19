@@ -80,11 +80,11 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 **Goal:** The UI models use `@Observable`, and `AsyncContentView` no longer needs `ObservableObject`.
 **Depends on:** Phase 4
-**Scope:** Also stop a category change sending two requests, which was found while planning.
+**Scope:** Also keep quick category changes within GNews's limit of one request per second.
 
 **Plans:**
 - [x] 06-01: Make the models cheap to create, then move them to `@Observable`
-- [ ] 06-02: Send one request per category change
+- [ ] 06-02: Keep quick category changes within GNews's limit
 
 ---
 *Roadmap created: 2026-12-16*

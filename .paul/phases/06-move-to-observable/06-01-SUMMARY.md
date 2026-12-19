@@ -72,7 +72,7 @@ None beyond the plan.
 ## Deviations from Plan
 
 - **Sample articles instead of live ones.** GNews rejected the API key, so the app was tried with a scratch copy that returns sample articles. That copy isn't in the repository.
-- **06-02's premise was wrong.** Its request counts came from a test that set the category on the model directly. With real taps, each change sent one request on both devices. The 429 seen on iPad in phase 4 is unexplained again.
+- **06-02's premise was wrong.** Its request counts came from a test that set the category on the model directly. With real taps, each change sent one request on both devices. The 429 seen on iPad in phase 4 fits GNews's limit of one request per second, which 06-02 now covers.
 - **SwiftLint wasn't run**, because it isn't installed here.
 
 **Better than planned:** the list, bookmarks, news and search previews all crash on `main`, and all render now.
@@ -93,7 +93,7 @@ No new ones. The review repeated two already listed: "Clear" before history load
 
 **Ready:** PR 52 can be merged.
 
-**Concerns:** decide whether 06-02 is still needed. If it's dropped, this is the last plan of the phase and the milestone.
+**Concerns:** 06-02 was rewritten on 2026-12-19 and needs approval.
 
 **Blockers:** None
 
