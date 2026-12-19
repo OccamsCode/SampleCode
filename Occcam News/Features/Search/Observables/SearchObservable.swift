@@ -19,6 +19,7 @@ class SearchObservable: ObservableObject, LoadableObject {
     @Published var searchHistoryTerms: [String]
 
     private let maximumSearchHistoryLimit: Int
+    private let needsSavedHistory: Bool
 
     internal init(repository: SearchNewsRepository,
                   phase: LoadingState<[Article]> = .idle,
@@ -32,7 +33,7 @@ class SearchObservable: ObservableObject, LoadableObject {
         self.searchTerm = searchTerm
         self.searchHistoryTerms = searchHistoryItems
         self.maximumSearchHistoryLimit = maximumSearchHistoryLimit
-        if searchHistoryItems.isEmpty { loadSearchHistory() }
+        self.needsSavedHistory = searchHistoryItems.isEmpty
     }
 
     private var searchQuery: String {
@@ -100,7 +101,9 @@ class SearchObservable: ObservableObject, LoadableObject {
         persistSearchHistory()
     }
 
-    private func loadSearchHistory() {
+    /// Reads the saved terms the first time it's called, unless the model was created with some.
+    func loadSearchHistory() {
+        guard needsSavedHistory, storeTask == nil else { return }
         storeTask = Task {
             let savedTerms = await dataStore.load() ?? []
             // Keep any terms added while the saved ones were loading, newest first
@@ -113,6 +116,7 @@ class SearchObservable: ObservableObject, LoadableObject {
 
     /// Waits for the load and any earlier saves, so saved terms are never overwritten by a partial list
     private func persistSearchHistory() {
+        loadSearchHistory()
         storeTask = Task { [previousTask = storeTask] in
             await previousTask?.value
             await dataStore.save(searchHistoryTerms)

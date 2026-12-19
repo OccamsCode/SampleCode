@@ -36,6 +36,7 @@ struct SearchTabView: View {
             if newValue.isEmpty { observable.resetToIdle() }
         }
         .onSubmit(of: .search, search)
+        .task { observable.loadSearchHistory() }
     }
 
     private func search() {

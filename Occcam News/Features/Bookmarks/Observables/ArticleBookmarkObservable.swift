@@ -15,6 +15,11 @@ class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where Local
 
     init(_ store: LocalStore) {
         self.store = store
+    }
+
+    /// Reads the saved bookmarks the first time it's called, and does nothing after that.
+    func loadBookmarks() {
+        guard storeTask == nil else { return }
         storeTask = Task {
             let savedBookmarks = await store.load() ?? []
             // Keep any bookmarks added while the saved ones were loading
@@ -47,6 +52,7 @@ class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where Local
 
     /// Waits for the load and any earlier saves, so saved bookmarks are never overwritten by a partial list
     private func persistBookmarks() {
+        loadBookmarks()
         storeTask = Task { [previousTask = storeTask] in
             await previousTask?.value
             await store.save(bookmarks)
