@@ -27,7 +27,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 | 3 | Background work on purpose | 1/1 | ✅ Complete | 2026-12-17 |
 | 4 | Swift 6 mode | 1/1 | ✅ Complete | 2026-12-18 |
 | 5 | Sendable in Poppify | 2/2 | ✅ Complete | 2026-12-18 |
-| 6 | Move to @Observable | TBD | Not started | - |
+| 6 | Move to @Observable | 0/2 | Planning | - |
 
 ## Phase Details
 
@@ -80,6 +80,11 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 **Goal:** The UI models use `@Observable`, and `AsyncContentView` no longer needs `ObservableObject`.
 **Depends on:** Phase 4
+**Scope:** Also stop a category change sending two requests, which was found while planning.
+
+**Plans:**
+- [ ] 06-01: Make the models cheap to create, then move them to `@Observable`
+- [ ] 06-02: Send one request per category change
 
 ---
 *Roadmap created: 2026-12-16*
