@@ -17,7 +17,7 @@ See: .paul/PROJECT.md (updated 2026-12-19)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 6 of 6 (Move to @Observable) — In progress
-Plan: 06-01 complete; 06-02 needs a decision (see Blockers)
+Plan: 06-01 complete; 06-02 rewritten, awaiting approval
 Status: Loop closed; PR 52 ready to merge
 Last activity: 2026-12-19 16:25 — Closed plan 06-01
 
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [06-01 complete; decide on 06-02]
+  ✓        ✓        ✓     [06-01 complete; 06-02 awaiting approval]
 ```
 
 ## Accumulated Context
@@ -87,7 +87,6 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
 | Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on after this week |
-| 06-02's problem doesn't happen in the app: each tap sends one request. The planning test changed the model directly | 06-02 may not be needed | Decide whether to drop it |
 | GNews rejects the local API key (401, "doesn't match any account") | 06-01 was tried with sample articles, not live ones | Put the current key in `Secrets.xcconfig` |
 
 ### Git State
@@ -99,9 +98,9 @@ Feature branches merged locally: none; `main` only changes through PRs
 ## Session Continuity
 
 Last session: 2026-12-19 16:25
-Stopped at: Plan 06-01 closed
-Next action: Decide whether to drop 06-02, and merge PR 52
-Resume file: .paul/phases/06-move-to-observable/06-01-SUMMARY.md
+Stopped at: Plan 06-02 rewritten around GNews's limit of one request per second
+Next action: Merge PR 52, then approve and apply 06-02
+Resume file: .paul/phases/06-move-to-observable/06-02-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*
