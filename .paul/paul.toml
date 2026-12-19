@@ -21,7 +21,9 @@ status = "in_progress"
 plans_completed = 1
 
 [loop]
-position = "IDLE"
+position = "APPLY"
+plan = "06-02"
+plan_path = "phases/06-move-to-observable/06-02-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 8
 total_phases = 5
-last_activity = "2026-12-19T16:25:53Z"
+last_activity = "2026-12-19T23:32:02Z"

@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-12-19)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 6 of 6 (Move to @Observable) — In progress
-Plan: 06-01 complete; 06-02 rewritten, awaiting approval
-Status: Loop closed; PR 52 ready to merge
-Last activity: 2026-12-19 16:25 — Closed plan 06-01
+Plan: 06-02 applied
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-19 23:32 — Applied plan 06-02
 
 Progress:
 - Milestone: [████████░░] 83% (5 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [06-01 complete; 06-02 awaiting approval]
+  ✓        ✓        ○     [06-02 applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -81,25 +81,27 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /swift-code-review (05-02) | ✓ | Written report: approve |
 | /mattpocock-skills:tdd (06-01) | ✓ | Red then green for each test |
 | /swift-code-review (06-01) | ✓ | Written report: approve |
+| /mattpocock-skills:tdd (06-02) | ✓ | Red then green for each test |
+| /swift-code-review (06-02) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
 | Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on after this week |
-| GNews rejects the local API key (401, "doesn't match any account") | 06-01 was tried with sample articles, not live ones | Put the current key in `Secrets.xcconfig` |
+| GNews rejects the local API key (401, "doesn't match any account") | Phase 6 was tried with sample articles, not live ones | Put the current key in `Secrets.xcconfig` |
 
 ### Git State
 
-Branch: refactor/observable (06-01), PR 52 open
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13)
+Branch: fix/request-limit (06-02)
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 (06-01)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-19 16:25
-Stopped at: Plan 06-02 rewritten around GNews's limit of one request per second
-Next action: Merge PR 52, then approve and apply 06-02
+Last session: 2026-12-19 23:32
+Stopped at: Plan 06-02 applied
+Next action: Run /paul:unify .paul/phases/06-move-to-observable/06-02-PLAN.md
 Resume file: .paul/phases/06-move-to-observable/06-02-PLAN.md
 
 ---
