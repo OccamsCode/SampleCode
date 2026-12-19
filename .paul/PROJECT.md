@@ -25,7 +25,7 @@ Clear, well-explained code comes before extra features.
 | Type | Application |
 | Version | 1.0 in Xcode; latest git tag is 0.2.0 |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-18 |
+| Last Updated | 2026-12-19 |
 
 ## Requirements
 
@@ -46,6 +46,7 @@ Clear, well-explained code comes before extra features.
 - [x] Dependencies passed through initialisers; Injection and Swifter removed; no concurrency warnings — Phase 2 (PR 48)
 - [x] Decoding kept off the main thread with `@concurrent` and a test; Approachable Concurrency on — Phase 3 (PR 49)
 - [x] Swift 6 mode for all three targets, with no concurrency warnings — Phase 4 (PR 50)
+- [x] Poppify's value types are `Sendable` in 1.2.0; `NewsClient` stores its environment, and the app has its own response errors — Phase 5 (PR 51)
 
 ### Active (In Progress)
 
@@ -56,7 +57,7 @@ None yet.
 **This milestone: Swift 6 migration**
 - [x] Swift 6 mode for all three targets, with no concurrency warnings (phase 4)
 - [ ] Move the UI models to `@Observable` (phase 6)
-- [ ] Optional: make Poppify's types `Sendable` (phase 5)
+- [x] Make Poppify's value types `Sendable` (phase 5)
 - [x] Replace the Injection package with initialiser injection (phase 2)
 - [x] Remove the unused Swifter package (phase 2)
 
@@ -98,10 +99,11 @@ None yet.
 | Replace Injection with initialiser injection | Injection relies on mutable global state, which Swift 6 rejects | 2026-12-16 | Done in phase 2 |
 | Remove Swifter | No code uses it | 2026-12-16 | Done in phase 2 |
 | Third-party frameworks allowed with justification | Replaces the README's outright ban | 2026-12-16 | Active |
-| Store `Sendable` values and build Poppify types on demand | Avoids `@preconcurrency`, so the compiler checks everything | 2026-12-17 | Active |
+| Store `Sendable` values and build Poppify types on demand | Avoids `@preconcurrency`, so the compiler checks everything | 2026-12-17 | Replaced in phase 5: Poppify's value types are `Sendable`, so they are stored |
 | Mark the repository's methods `@concurrent`, not the protocols | Decoding stays in the background whatever the settings; doubles choose for themselves | 2026-12-17 | Active |
 | Set Swift 6 mode once, at project level | Targets can't drift apart, and new ones inherit it | 2026-12-18 | Active |
 | Read API dates as ISO 8601 | A `DateFormatter` used the device's calendar, so dates were wrong in some regions | 2026-12-17 | Active |
+| The app owns its status code and decoding errors, in `NewsError` | The app makes those checks, and Poppify 1.1.1 removed those errors | 2026-12-18 | Active |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
 
@@ -110,7 +112,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
 | Swift 6 mode | All three targets, no concurrency warnings | All three targets in Swift 6 mode; no concurrency warnings | Achieved |
-| Unit tests | All passing | 37 of 37 | On track |
+| Unit tests | All passing | 39 of 39 | On track |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor | On track |
 | CI | Build and tests pass on every PR | Turned off the week of 2026-12-15 | At risk |
@@ -121,11 +123,11 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 |-------|------------|-------|
 | UI | SwiftUI | iOS 17+ |
 | Language | Swift 6 mode, Approachable Concurrency | Nonisolated by default |
-| Networking | Poppify 1.1.0 | The author's package |
+| Networking | Poppify 1.2.0 | The author's package |
 | Dependencies | Initialisers | Created once in `OCNApp` |
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
-| Tests | XCTest | 37 unit tests, no UI tests yet |
+| Tests | XCTest | 39 unit tests, no UI tests yet |
 | CI | GitHub Actions | Build workflow off this week |
 
 ## Specialized Flows
@@ -144,4 +146,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-18 after Phase 4*
+*Last updated: 2026-12-19 after Phase 5*

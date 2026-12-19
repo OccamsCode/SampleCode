@@ -8,29 +8,29 @@ about: "Occam News"
 
 ## Project Reference
 
-See: .paul/PROJECT.md (updated 2026-12-18)
+See: .paul/PROJECT.md (updated 2026-12-19)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** v0.3 Swift 6 Migration, phase 5
+**Current focus:** v0.3 Swift 6 Migration, phase 6
 
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 5 of 6 (Sendable in Poppify)
-Plan: 05-01 complete; 05-02 applied
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-18 22:26 — Applied plan 05-02
+Phase: 6 of 6 (Move to @Observable)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-19 13:57 — Phase 5 complete, transitioned to phase 6
 
 Progress:
-- Milestone: [███████░░░] 67% (4 of 6 phases)
-- Phase 5: [█████░░░░░] 50%
+- Milestone: [████████░░] 83% (5 of 6 phases)
+- Phase 6: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [05-02 applied, PR open]
+  ○        ○        ○     [Ready for the next PLAN]
 ```
 
 ## Accumulated Context
@@ -45,9 +45,10 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 1: UI models are `@MainActor` as whole types, with no `nonisolated` members | 1 | New UI models follow the same shape |
 | Phase 1: leave warnings visible, never silence them | 1 | Fix causes, not symptoms |
 | Phase 2: dependencies are passed through initialisers, created once in `OCNApp` | 2 | No global dependency state; tests build what they need |
-| Phase 2: store `Sendable` values and build Poppify types on demand | 2 | No `@preconcurrency`; phase 5 is optional |
+| Phase 2: store `Sendable` values, with no `@preconcurrency` | 2 | Since phase 5, Poppify's value types can be stored too |
 | Phase 4: Swift 6 mode is set once, at project level | 4 | New targets inherit it; concurrency mistakes fail the build |
 | Phase 5: Poppify's `fix/ai-suggested-fixes` goes into 1.2.0, merged before the `Sendable` change | 5 | 1.2.0 also fixes dropped query-item secrets and path joining, and adds `headerPrecedence` to the clients |
+| Phase 5: the app owns its status code and decoding errors, in `NewsError` | 5 | `RequestError` only describes failed requests |
 
 ### Deferred Issues
 
@@ -59,6 +60,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
+| The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time; could go with phase 6 |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
@@ -85,16 +87,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/poppify-1.2 here; Poppify's main has OccamsCode/Poppify PRs 14 and 13, merged in that order
+Branch: refactor/poppify-1.2 (PR 51, open); Poppify's main has OccamsCode/Poppify PRs 14 and 13, merged in that order
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-18 22:26
-Stopped at: Plan 05-02 applied
-Next action: Run /paul:unify .paul/phases/05-sendable-in-poppify/05-02-PLAN.md
-Resume file: .paul/phases/05-sendable-in-poppify/05-02-PLAN.md
+Last session: 2026-12-19 13:57
+Stopped at: Phase 5 complete
+Next action: Merge PR 51, then run /paul:plan for phase 6
+Resume file: .paul/phases/05-sendable-in-poppify/05-02-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*
