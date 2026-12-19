@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-19)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 6 of 6 (Move to @Observable)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-19 13:57 — Phase 5 complete, transitioned to phase 6
+Phase: 6 of 6 (Move to @Observable) — Planning
+Plan: 06-01 and 06-02 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-19 14:27 — Created plans 06-01 and 06-02
 
 Progress:
 - Milestone: [████████░░] 83% (5 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Ready for the next PLAN]
+  ✓        ○        ○     [Plans created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -60,7 +60,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
-| The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time; could go with phase 6 |
+| The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
 
@@ -87,16 +87,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/poppify-1.2 (PR 51, open); Poppify's main has OccamsCode/Poppify PRs 14 and 13, merged in that order
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4)
+Branch: main; phase 6 will use refactor/observable, then fix/duplicate-category-request
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-19 13:57
-Stopped at: Phase 5 complete
-Next action: Merge PR 51, then run /paul:plan for phase 6
-Resume file: .paul/phases/05-sendable-in-poppify/05-02-SUMMARY.md
+Last session: 2026-12-19 14:27
+Stopped at: Plans 06-01 and 06-02 created
+Next action: Review and approve the plans, then run /paul:apply .paul/phases/06-move-to-observable/06-01-PLAN.md
+Resume file: .paul/phases/06-move-to-observable/06-01-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*
