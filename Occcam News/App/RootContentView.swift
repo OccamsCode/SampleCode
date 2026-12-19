@@ -36,7 +36,6 @@ struct RootContentView: View {
                     bookmarkView
                 case .category(let newsCategory):
                     topHeadlinesView(newsCategory)
-                        .id(newsCategory.id)
                 }
             }
         default:
@@ -51,8 +50,9 @@ struct RootContentView: View {
 
 private extension RootContentView {
     private func topHeadlinesView(_ category: NewsCategory) -> some View {
-        return NewsTabView(observable:
-            ArticleListViewObservable(repository: repository, category: category)
+        return NewsTabView(
+            observable: ArticleListViewObservable(repository: repository, category: category),
+            category: Binding { category } set: { selectedMenuItem = MenuItem.category($0).id }
         )
         .environment(bookmarks)
     }
