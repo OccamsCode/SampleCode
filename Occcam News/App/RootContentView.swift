@@ -20,6 +20,12 @@ struct RootContentView: View {
     let repository: NewsRepository
 
     var body: some View {
+        adaptiveContent
+            .task { bookmarks.loadBookmarks() }
+    }
+
+    @ViewBuilder
+    private var adaptiveContent: some View {
         switch horizontalSizeClass {
         case .regular:
             SideBarContentView(selectedMenuItem: $selectedMenuItem) {

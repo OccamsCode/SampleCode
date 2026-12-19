@@ -78,6 +78,32 @@ final class ArticleBookmarkTests: XCTestCase {
         XCTAssertEqual(reopened, original)
     }
 
+    // MARK: - Loading
+
+    @MainActor
+    func test_CreatingTheModel_LoadsNothing() async throws {
+        let filename = try await makeBookmarksFile(saved: [.stub("1"), .stub("2")])
+
+        let sut = ArticleBookmarkObservable(PlistStore<[Article]>(filename))
+        try await allowLateResponseToArrive()
+
+        XCTAssertEqual(sut.bookmarks, [])
+    }
+
+    @MainActor
+    func test_LoadingAgain_DoesNotReadTheFileAgain() async throws {
+        let filename = try await makeBookmarksFile(saved: [.stub("1"), .stub("2")])
+        let sut = ArticleBookmarkObservable(PlistStore<[Article]>(filename))
+        sut.loadBookmarks()
+        try await waitUntil("saved bookmarks are shown") { sut.bookmarks == [.stub("1"), .stub("2")] }
+
+        await PlistStore<[Article]>(filename).save([.stub("3")])
+        sut.loadBookmarks()
+        try await allowLateResponseToArrive()
+
+        XCTAssertEqual(sut.bookmarks, [.stub("1"), .stub("2")])
+    }
+
     @MainActor
     func test_BookmarkAddedBeforeLoadingFinishes_KeepsSavedBookmarks() async throws {
         let filename = "ArticleBookmarkTests-\(UUID().uuidString)"
@@ -95,6 +121,17 @@ final class ArticleBookmarkTests: XCTestCase {
         try await waitUntil("all bookmarks are saved") {
             await PlistStore<[Article]>(filename).load() == expected
         }
+    }
+
+    /// Saves `saved` to a new bookmarks file, which is deleted after the test
+    private func makeBookmarksFile(saved: [Article]) async throws -> String {
+        let filename = "ArticleBookmarkTests-\(UUID().uuidString)"
+        let fileURL = FileManager.default
+            .urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("\(filename).plist")
+        addTeardownBlock { try? FileManager.default.removeItem(at: fileURL) }
+        await PlistStore<[Article]>(filename).save(saved)
+        return filename
     }
 
     private func makeArticle(uuid: String, url: URL? = nil) -> Article {

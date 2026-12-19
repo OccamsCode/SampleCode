@@ -61,6 +61,28 @@ final class SearchObservableTests: XCTestCase {
 
     // MARK: - Search history
 
+    func test_CreatingTheModel_LoadsNoHistory() async throws {
+        let filename = try await makeHistoryFile(saved: ["one", "two"])
+
+        let sut = SearchObservable(repository: ControlledRepository(), dataStore: PlistStore(filename))
+        try await allowLateResponseToArrive()
+
+        XCTAssertEqual(sut.searchHistoryTerms, [])
+    }
+
+    func test_LoadingHistoryAgain_DoesNotReadTheFileAgain() async throws {
+        let filename = try await makeHistoryFile(saved: ["one", "two"])
+        let sut = SearchObservable(repository: ControlledRepository(), dataStore: PlistStore(filename))
+        sut.loadSearchHistory()
+        try await waitUntil("saved terms are shown") { sut.searchHistoryTerms == ["one", "two"] }
+
+        await PlistStore<[String]>(filename).save(["three"])
+        sut.loadSearchHistory()
+        try await allowLateResponseToArrive()
+
+        XCTAssertEqual(sut.searchHistoryTerms, ["one", "two"])
+    }
+
     func test_TermAddedBeforeHistoryLoads_KeepsSavedTerms() async throws {
         let filename = try await makeHistoryFile(saved: ["one", "two"])
         let sut = SearchObservable(repository: ControlledRepository(), dataStore: PlistStore(filename))
