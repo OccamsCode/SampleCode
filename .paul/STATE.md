@@ -17,20 +17,20 @@ See: .paul/PROJECT.md (updated 2026-12-19)
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
 Phase: 6 of 6 (Move to @Observable) — In progress
-Plan: 06-01 applied; 06-02 needs a decision (see Blockers)
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-19 14:52 — Applied plan 06-01
+Plan: 06-01 complete; 06-02 needs a decision (see Blockers)
+Status: Loop closed; PR 52 ready to merge
+Last activity: 2026-12-19 16:25 — Closed plan 06-01
 
 Progress:
 - Milestone: [████████░░] 83% (5 of 6 phases)
-- Phase 6: [░░░░░░░░░░] 0%
+- Phase 6: [█████░░░░░] 50% (1 of 2 plans)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [06-01 applied, ready for UNIFY]
+  ✓        ✓        ✓     [06-01 complete; decide on 06-02]
 ```
 
 ## Accumulated Context
@@ -49,6 +49,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 4: Swift 6 mode is set once, at project level | 4 | New targets inherit it; concurrency mistakes fail the build |
 | Phase 5: Poppify's `fix/ai-suggested-fixes` goes into 1.2.0, merged before the `Sendable` change | 5 | 1.2.0 also fixes dropped query-item secrets and path joining, and adds `headerPrecedence` to the clients |
 | Phase 5: the app owns its status code and decoding errors, in `NewsError` | 5 | `RequestError` only describes failed requests |
+| Phase 6: a model's `init` only assigns; loading is a repeatable function called from `.task` | 6 | `@State` can recreate models without reading files |
 
 ### Deferred Issues
 
@@ -91,16 +92,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/observable (06-01)
+Branch: refactor/observable (06-01), PR 52 open
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-19 14:52
-Stopped at: Plan 06-01 applied
-Next action: Run /paul:unify .paul/phases/06-move-to-observable/06-01-PLAN.md, and decide on 06-02
-Resume file: .paul/phases/06-move-to-observable/06-01-PLAN.md
+Last session: 2026-12-19 16:25
+Stopped at: Plan 06-01 closed
+Next action: Decide whether to drop 06-02, and merge PR 52
+Resume file: .paul/phases/06-move-to-observable/06-01-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*
