@@ -75,3 +75,39 @@ enum MockResponse {
     }
     """.utf8)
 }
+
+/// Answers like GNews's Free plan: 429 when a request starts less than a second after the last one.
+/// It records what was requested, and needs no network.
+struct RateLimitedClient: AsyncHTTPClient, Sendable {
+
+    private actor Log {
+        private(set) var requested: [String] = []
+        private(set) var rejectedCount = 0
+        private var lastRequest: ContinuousClock.Instant?
+
+        /// Returns the status code to answer with
+        func record(_ name: String) -> Int {
+            let now = ContinuousClock.now
+            let isTooSoon = lastRequest.map { now - $0 < .seconds(1) } ?? false
+            lastRequest = now
+            requested.append(name)
+            if isTooSoon { rejectedCount += 1 }
+            return isTooSoon ? 429 : 200
+        }
+    }
+
+    private let log = Log()
+
+    var environment: EnvironmentType { MockEnvironment() }
+    var urlSession: AsyncURLSessionType { MockURLSession() }
+
+    /// The category or search term of each request, in order
+    var requested: [String] { get async { await log.requested } }
+    var rejectedCount: Int { get async { await log.rejectedCount } }
+
+    func asyncRequest(with request: Requestable) async throws -> HTTPClientResponse {
+        let statusCode = await log.record(request.parameters.first?.value ?? "")
+        return try await MockClient(data: MockResponse.headlines, statusCode: statusCode)
+            .asyncRequest(with: request)
+    }
+}

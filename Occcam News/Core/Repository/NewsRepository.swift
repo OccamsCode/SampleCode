@@ -19,10 +19,14 @@ protocol SearchNewsRepository: Sendable {
 struct NewsRepository {
     private let client: any AsyncHTTPClient & Sendable
     private let processor: any ResponseProcessor
+    private let spacer: RequestSpacer
 
-    init(client: any AsyncHTTPClient & Sendable, processor: any ResponseProcessor = HeadlinesResponseProcessor()) {
+    init(client: any AsyncHTTPClient & Sendable,
+         processor: any ResponseProcessor = HeadlinesResponseProcessor(),
+         spacer: RequestSpacer = RequestSpacer()) {
         self.client = client
         self.processor = processor
+        self.spacer = spacer
     }
 }
 
@@ -30,6 +34,7 @@ extension NewsRepository: TopHeadlinesRepository {
     /// Runs in the background, so decoding and mapping never block the main thread.
     @concurrent func fetchTopHeadlines(inCategory category: NewsCategory) async throws -> Result<[Article], RequestError> {
         let request = TopHeadlinesRequest(category)
+        try await spacer.waitForTurn()
         let response = try await client.asyncRequest(with: request)
         let processedObject = try processor.process(response, into: RemoteHeadlines.self)
 
@@ -42,6 +47,7 @@ extension NewsRepository: SearchNewsRepository {
     /// Runs in the background, so decoding and mapping never block the main thread.
     @concurrent func search(for query: String) async throws -> Result<[Article], RequestError> {
         let request = SearchRequest(query)
+        try await spacer.waitForTurn()
         let response = try await client.asyncRequest(with: request)
         let processedObject = try processor.process(response, into: RemoteHeadlines.self)
 
