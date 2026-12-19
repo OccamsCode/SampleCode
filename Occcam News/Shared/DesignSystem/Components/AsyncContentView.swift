@@ -8,7 +8,7 @@
 import SwiftUI
 
 @MainActor
-protocol LoadableObject: ObservableObject {
+protocol LoadableObject: AnyObject, Observable {
     associatedtype Output
     var phase: LoadingState<Output> { get }
     func load()
@@ -16,7 +16,7 @@ protocol LoadableObject: ObservableObject {
 
 struct AsyncContentView<Source, LoadingView, Idle, Content>: View
     where Source: LoadableObject, LoadingView: View, Idle: View, Content: View {
-    @ObservedObject var source: Source
+    let source: Source
     var loadingView: LoadingView
     var idle: Idle
     var content: (Source.Output) -> Content

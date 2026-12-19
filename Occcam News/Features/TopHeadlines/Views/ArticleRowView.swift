@@ -105,7 +105,7 @@ extension ArticleImageView: View {
 @MainActor
 private struct BookmarkButton {
     // MARK: Environment
-    @EnvironmentObject private var bookmarks: ArticleBookmarkObservable<PlistStore<[Article]>>
+    @Environment(ArticleBookmarkObservable.self) private var bookmarks
 
     // MARK: Public Properties
     let article: Article
@@ -156,5 +156,5 @@ extension ShareButton: View {
 
 #Preview {
     ArticleRowView(article: .preview())
-        .environmentObject(ArticleBookmarkObservable(PlistStore<[Article]>("preview-bookmarks")))
+        .environment(ArticleBookmarkObservable(PlistStore<[Article]>("preview-bookmarks")))
 }

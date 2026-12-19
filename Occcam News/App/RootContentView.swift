@@ -13,7 +13,7 @@ private enum RootTab {
 
 struct RootContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @StateObject var bookmarks = ArticleBookmarkObservable(PlistStore("bookmarks"))
+    @State var bookmarks = ArticleBookmarkObservable(PlistStore("bookmarks"))
     @AppStorage("menu_item_selection") var selectedMenuItem: MenuItem.ID?
     @State private var selection = RootTab.headlines // Tracks selected tab
 
@@ -54,19 +54,19 @@ private extension RootContentView {
         return NewsTabView(observable:
             ArticleListViewObservable(repository: repository, category: category)
         )
-        .environmentObject(bookmarks)
+        .environment(bookmarks)
     }
 
     private var searchView: some View {
         return SearchTabView(observable:
             SearchObservable(repository: repository)
         )
-        .environmentObject(bookmarks)
+        .environment(bookmarks)
     }
 
     private var bookmarkView: some View {
         return BookmarkTabView()
-            .environmentObject(bookmarks)
+            .environment(bookmarks)
     }
 }
 

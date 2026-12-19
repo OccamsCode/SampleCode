@@ -27,12 +27,13 @@ Based on "The SwiftUI Mindset" by Natalia Panferova: https://www.youtube.com/wat
 
 - Pass the values a view displays, not the whole model: `IngredientList(ingredients: recipe.ingredients)`,
   not `IngredientList(recipe: recipe)`. A row that shows most of an `Article` can take the `Article`.
-- Use `@Observable` for new shared models. A view then updates only for the properties it reads,
-  whereas `ObservableObject` updates it for every `@Published` change.
+- Use `@Observable` for models, not `ObservableObject`. A view then updates only for the properties it
+  reads, not for every change to the model.
 - Own the model with `@State private var`, pass it as a plain property, and use `@Bindable` only
   where bindings are needed. Share it widely with `.environment(model)`.
-- `AsyncContentView` and `LoadableObject` require `ObservableObject`. Keep using it for models that
-  go through them, unless the task is to migrate them all together.
+- Models shown by `AsyncContentView` are `@Observable` and conform to `LoadableObject`.
+- Mark `@AppStorage` inside an `@Observable` model as `@ObservationIgnored`. Views aren't updated when
+  it changes, so a view that shows the value needs its own `@AppStorage`.
 
 ## 3. Make views easy to compare
 
@@ -52,8 +53,9 @@ Based on "The SwiftUI Mindset" by Natalia Panferova: https://www.youtube.com/wat
   networking, file access, formatters or expensive models.
 - Load data with `.task`, or `.task(id:)` when it depends on an input. It can run again when the view
   reappears, so skip the load if the data is already there.
-- `@StateObject` creates its model once, but `@State` builds its default value on every `init` and
-  discards the extras. When moving to `@Observable`, make the model's `init` cheap first.
+- `@State` can build a new model each time the parent updates, and discard it. So a model's `init` must
+  not start tasks or read files. Put that in a function the view calls from `.task`, and make it safe to
+  repeat, as `SearchObservable.loadSearchHistory()` does.
 - Don't sort, filter or decode in `body`. Do it when the data changes.
 - Don't create formatters in `body` or for each view. In new text, use `Text(date, format:)` or
   `.formatted()`. When refactoring, keep the existing formatter and share it as a

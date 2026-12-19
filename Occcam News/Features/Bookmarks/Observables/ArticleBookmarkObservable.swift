@@ -5,15 +5,17 @@
 //  Created by Brian Munjoma on 23/11/2023.
 //
 
-import SwiftUI
+import Foundation
+import Observation
 
 @MainActor
-class ArticleBookmarkObservable<LocalStore: Store>: ObservableObject where LocalStore.Value == [Article] {
-    @Published private(set) var bookmarks: [Article] = []
-    private let store: LocalStore
+@Observable
+final class ArticleBookmarkObservable {
+    private(set) var bookmarks: [Article] = []
+    private let store: any Store<[Article]>
     private var storeTask: Task<Void, Never>?
 
-    init(_ store: LocalStore) {
+    init(_ store: any Store<[Article]>) {
         self.store = store
     }
 

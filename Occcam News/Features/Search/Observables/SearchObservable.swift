@@ -6,17 +6,19 @@
 //
 
 import Foundation
+import Observation
 
 @MainActor
-class SearchObservable: ObservableObject, LoadableObject {
+@Observable
+final class SearchObservable: LoadableObject {
 
     private let repository: SearchNewsRepository
     private var loadTask: Task<Void, Never>?
     private let dataStore: PlistStore<[String]>
     private var storeTask: Task<Void, Never>?
-    @Published private(set) var phase: LoadingState<[Article]>
-    @Published var searchTerm: String
-    @Published var searchHistoryTerms: [String]
+    private(set) var phase: LoadingState<[Article]>
+    var searchTerm: String
+    var searchHistoryTerms: [String]
 
     private let maximumSearchHistoryLimit: Int
     private let needsSavedHistory: Bool

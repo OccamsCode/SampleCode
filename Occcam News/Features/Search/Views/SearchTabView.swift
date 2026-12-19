@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SearchTabView: View {
 
-    @StateObject var observable: SearchObservable
+    @State var observable: SearchObservable
 
     var body: some View {
         AsyncContentView(source: observable) {
@@ -83,13 +83,13 @@ struct SearchTabView_Previews: PreviewProvider {
         SearchTabView(observable: SearchObservable(repository: PreviewRepo(),
                                                    phase: .success([.preview()])))
             .previewDisplayName("Success State w/ Results")
-            .environmentObject(ArticleBookmarkObservable(PreviewStore()))
+            .environment(ArticleBookmarkObservable(PreviewStore()))
 
         SearchTabView(observable: SearchObservable(repository: PreviewRepo(),
                                                    phase: .success([]),
                                                    searchTerm: "Tesla"))
             .previewDisplayName("Success State No Results")
-            .environmentObject(ArticleBookmarkObservable(PreviewStore()))
+            .environment(ArticleBookmarkObservable(PreviewStore()))
 
         SearchTabView(observable: SearchObservable(repository: PreviewRepo(),
                                                    phase: .failure(RequestError.invalidRequest)))

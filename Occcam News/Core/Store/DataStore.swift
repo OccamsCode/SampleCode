@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol Store: Actor {
+protocol Store<Value>: Actor {
 
     associatedtype Value
 

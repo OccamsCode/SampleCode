@@ -8,19 +8,21 @@
 import SwiftUI
 
 @MainActor
-class ArticleListViewObservable: ObservableObject, LoadableObject {
+@Observable
+final class ArticleListViewObservable: LoadableObject {
 
     private let repository: TopHeadlinesRepository
     private var loadTask: Task<Void, Never>?
-    @Published private(set) var phase: LoadingState<[Article]>
-    @Published var selectedCategory: NewsCategory {
+    private(set) var phase: LoadingState<[Article]>
+    var selectedCategory: NewsCategory {
         didSet {
             if oldValue != selectedCategory {
                 selectedMenuItem = MenuItem.category(selectedCategory).id
             }
         }
     }
-    @AppStorage("menu_item_selection") private var selectedMenuItem: MenuItem.ID?
+    // @Observable can't track a property that has its own wrapper
+    @ObservationIgnored @AppStorage("menu_item_selection") private var selectedMenuItem: MenuItem.ID?
     internal init(repository: TopHeadlinesRepository,
                   phase: LoadingState<[Article]> = .idle,
                   category: NewsCategory = .general) {
