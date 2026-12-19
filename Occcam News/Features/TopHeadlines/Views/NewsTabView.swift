@@ -10,7 +10,7 @@ import Poppify
 
 struct NewsTabView: View {
 
-    @StateObject var observable: ArticleListViewObservable
+    @State var observable: ArticleListViewObservable
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
@@ -50,15 +50,15 @@ struct NewsTabView_Previews: PreviewProvider {
     static var previews: some View {
         NewsTabView(observable: ArticleListViewObservable(repository: PreviewRepo(),
                                                           phase: .loading))
-        .environmentObject(ArticleBookmarkObservable(PreviewStore()))
+        .environment(ArticleBookmarkObservable(PreviewStore()))
             .previewDisplayName("Loading State")
         NewsTabView(observable: ArticleListViewObservable(repository: PreviewRepo(),
                                                           phase: .success([.preview()])))
             .previewDisplayName("Success State")
-            .environmentObject(ArticleBookmarkObservable(PreviewStore()))
+            .environment(ArticleBookmarkObservable(PreviewStore()))
         NewsTabView(observable: ArticleListViewObservable(repository: PreviewRepo(),
                                                           phase: .failure(RequestError.invalidData)))
             .previewDisplayName("Failed State")
-            .environmentObject(ArticleBookmarkObservable(PreviewStore()))
+            .environment(ArticleBookmarkObservable(PreviewStore()))
     }
 }

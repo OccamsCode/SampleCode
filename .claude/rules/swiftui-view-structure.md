@@ -68,10 +68,10 @@ extension ExampleView: View {
 
 | Section | Contents |
 |---|---|
-| Environment | `@Environment`, `@EnvironmentObject` |
+| Environment | `@Environment`, including shared models |
 | Private Properties | Private constants and stored values |
-| Public Properties | Values the caller passes in, including `@Binding`, `@Bindable` and `@ObservedObject` |
-| @State | State the view owns: `@State`, `@StateObject`, `@FocusState`, `@AppStorage` |
+| Public Properties | Values the caller passes in, including models, `@Binding` and `@Bindable` |
+| @State | State the view owns: `@State`, including models it creates, `@FocusState`, `@AppStorage` |
 | init | Only when the automatic memberwise `init` isn't enough |
 | Computed Properties | Derived values that aren't views |
 | Functions | Actions and helpers that don't return views |
@@ -83,6 +83,6 @@ extension ExampleView: View {
 - Put nested types, such as an `Action` enum, at the top of the struct, before Environment.
 - Keep the `View` extension in the same file, so it can use private members.
 - Make everything `private` unless callers need it.
-- Use `#Preview`, not `PreviewProvider`, and supply any environment objects the view needs.
+- Use `#Preview`, not `PreviewProvider`, and supply any models the view reads from the environment.
 - ViewBuilders are for small, static fragments. Anything with its own data, state or computation
   becomes its own `View` struct, as `swiftui-performance.md` explains.
