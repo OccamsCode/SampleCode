@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-19)
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 6 of 6 (Move to @Observable) — Planning
-Plan: 06-01 and 06-02 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-19 14:27 — Created plans 06-01 and 06-02
+Phase: 6 of 6 (Move to @Observable) — In progress
+Plan: 06-01 applied; 06-02 needs a decision (see Blockers)
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-19 14:52 — Applied plan 06-01
 
 Progress:
 - Milestone: [████████░░] 83% (5 of 6 phases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plans created, awaiting approval]
+  ✓        ✓        ○     [06-01 applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -78,24 +78,28 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /swift-code-review (05-01) | ✓ | Written report: approve |
 | /mattpocock-skills:tdd (05-02) | ✓ | Red then green for each test |
 | /swift-code-review (05-02) | ✓ | Written report: approve |
+| /mattpocock-skills:tdd (06-01) | ✓ | Red then green for each test |
+| /swift-code-review (06-01) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
 | Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on after this week |
+| 06-02's problem doesn't happen in the app: each tap sends one request. The planning test changed the model directly | 06-02 may not be needed | Decide whether to drop it |
+| GNews rejects the local API key (401, "doesn't match any account") | 06-01 was tried with sample articles, not live ones | Put the current key in `Secrets.xcconfig` |
 
 ### Git State
 
-Branch: main; phase 6 will use refactor/observable, then fix/duplicate-category-request
+Branch: refactor/observable (06-01)
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-19 14:27
-Stopped at: Plans 06-01 and 06-02 created
-Next action: Review and approve the plans, then run /paul:apply .paul/phases/06-move-to-observable/06-01-PLAN.md
+Last session: 2026-12-19 14:52
+Stopped at: Plan 06-01 applied
+Next action: Run /paul:unify .paul/phases/06-move-to-observable/06-01-PLAN.md, and decide on 06-02
 Resume file: .paul/phases/06-move-to-observable/06-01-PLAN.md
 
 ---
