@@ -8,29 +8,29 @@ about: "Occam News"
 
 ## Project Reference
 
-See: .paul/PROJECT.md (updated 2026-12-19)
+See: .paul/PROJECT.md (updated 2026-12-20)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** v0.3 Swift 6 Migration, phase 6
+**Current focus:** Finish v0.3 Swift 6 Migration; all phases are done
 
 ## Current Position
 
 Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 6 of 6 (Move to @Observable) — In progress
-Plan: 06-02 applied
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-19 23:32 — Applied plan 06-02
+Phase: 6 of 6 (Move to @Observable) — Complete
+Plan: 06-02 complete
+Status: Milestone ready to complete, once PR 53 is merged
+Last activity: 2026-12-20 00:12 — Phase 6 complete
 
 Progress:
-- Milestone: [████████░░] 83% (5 of 6 phases)
-- Phase 6: [█████░░░░░] 50% (1 of 2 plans)
+- Milestone: [██████████] 100% (6 of 6 phases)
+- Phase 6: [██████████] 100% (2 of 2 plans)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [06-02 applied, ready for UNIFY]
+  ✓        ✓        ✓     [Phase 6 complete]
 ```
 
 ## Accumulated Context
@@ -50,6 +50,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 5: Poppify's `fix/ai-suggested-fixes` goes into 1.2.0, merged before the `Sendable` change | 5 | 1.2.0 also fixes dropped query-item secrets and path joining, and adds `headerPrecedence` to the clients |
 | Phase 5: the app owns its status code and decoding errors, in `NewsError` | 5 | `RequestError` only describes failed requests |
 | Phase 6: a model's `init` only assigns; loading is a repeatable function called from `.task` | 6 | `@State` can recreate models without reading files |
+| Phase 6: requests are spaced for GNews's Free plan, one per second | 6 | Quick taps no longer end in a 429 |
+| Phase 6: the saved setting is the only owner of the selected category | 6 | One model handles every category |
 
 ### Deferred Issues
 
@@ -93,16 +95,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: fix/request-limit (06-02)
+Branch: fix/request-limit (06-02), PR 53 open
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 (06-01)
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-19 23:32
-Stopped at: Plan 06-02 applied
-Next action: Run /paul:unify .paul/phases/06-move-to-observable/06-02-PLAN.md
-Resume file: .paul/phases/06-move-to-observable/06-02-PLAN.md
+Last session: 2026-12-20 00:12
+Stopped at: Phase 6 complete
+Next action: Merge PR 53, then run /paul:complete-milestone
+Resume file: .paul/phases/06-move-to-observable/06-02-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*
