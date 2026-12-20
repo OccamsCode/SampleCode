@@ -25,7 +25,7 @@ Clear, well-explained code comes before extra features.
 | Type | Application |
 | Version | 1.0 in Xcode; latest git tag is 0.2.0 |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-19 |
+| Last Updated | 2026-12-20 |
 
 ## Requirements
 
@@ -47,6 +47,8 @@ Clear, well-explained code comes before extra features.
 - [x] Decoding kept off the main thread with `@concurrent` and a test; Approachable Concurrency on — Phase 3 (PR 49)
 - [x] Swift 6 mode for all three targets, with no concurrency warnings — Phase 4 (PR 50)
 - [x] Poppify's value types are `Sendable` in 1.2.0; `NewsClient` stores its environment, and the app has its own response errors — Phase 5 (PR 51)
+- [x] UI models use `@Observable`, and article previews work again — Phase 6 (PR 52)
+- [x] Quick category changes and refreshes stay within GNews's limit of one request per second — Phase 6 (PR 53)
 
 ### Active (In Progress)
 
@@ -56,7 +58,7 @@ None yet.
 
 **This milestone: Swift 6 migration**
 - [x] Swift 6 mode for all three targets, with no concurrency warnings (phase 4)
-- [ ] Move the UI models to `@Observable` (phase 6)
+- [x] Move the UI models to `@Observable` (phase 6)
 - [x] Make Poppify's value types `Sendable` (phase 5)
 - [x] Replace the Injection package with initialiser injection (phase 2)
 - [x] Remove the unused Swifter package (phase 2)
@@ -104,6 +106,7 @@ None yet.
 | Set Swift 6 mode once, at project level | Targets can't drift apart, and new ones inherit it | 2026-12-18 | Active |
 | Read API dates as ISO 8601 | A `DateFormatter` used the device's calendar, so dates were wrong in some regions | 2026-12-17 | Active |
 | The app owns its status code and decoding errors, in `NewsError` | The app makes those checks, and Poppify 1.1.1 removed those errors | 2026-12-18 | Active |
+| Space requests for GNews's Free plan, one per second | Faster requests are answered with a 429 error | 2026-12-19 | Active; revisit on a paid plan |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
 
@@ -112,7 +115,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
 | Swift 6 mode | All three targets, no concurrency warnings | All three targets in Swift 6 mode; no concurrency warnings | Achieved |
-| Unit tests | All passing | 39 of 39 | On track |
+| Unit tests | All passing | 47 of 47 | On track |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor | On track |
 | CI | Build and tests pass on every PR | Turned off the week of 2026-12-15 | At risk |
@@ -127,7 +130,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Dependencies | Initialisers | Created once in `OCNApp` |
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
-| Tests | XCTest | 39 unit tests, no UI tests yet |
+| Tests | XCTest | 47 unit tests, no UI tests yet |
 | CI | GitHub Actions | Build workflow off this week |
 
 ## Specialized Flows
@@ -146,4 +149,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-19 after Phase 5*
+*Last updated: 2026-12-20 after Phase 6*

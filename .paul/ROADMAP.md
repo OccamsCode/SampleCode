@@ -13,8 +13,8 @@ Move the app to Swift 6 in small steps, so each kind of work runs in the right p
 ## Current Milestone
 
 **v0.3 Swift 6 Migration** (v0.3.0)
-Status: In progress
-Phases: 5 of 6 complete
+Status: All phases complete
+Phases: 6 of 6 complete
 
 ## Phases
 
@@ -27,7 +27,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 | 3 | Background work on purpose | 1/1 | ✅ Complete | 2026-12-17 |
 | 4 | Swift 6 mode | 1/1 | ✅ Complete | 2026-12-18 |
 | 5 | Sendable in Poppify | 2/2 | ✅ Complete | 2026-12-18 |
-| 6 | Move to @Observable | 1/2 | In progress | - |
+| 6 | Move to @Observable | 2/2 | ✅ Complete | 2026-12-20 |
 
 ## Phase Details
 
@@ -84,7 +84,7 @@ This is an outline from the [Swift 6 discovery](../docs/discovery/swift6-concurr
 
 **Plans:**
 - [x] 06-01: Make the models cheap to create, then move them to `@Observable`
-- [ ] 06-02: Keep quick category changes within GNews's limit
+- [x] 06-02: Keep quick category changes within GNews's limit
 
 ---
 *Roadmap created: 2026-12-16*
