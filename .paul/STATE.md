@@ -8,29 +8,29 @@ about: "Occam News"
 
 ## Project Reference
 
-See: .paul/PROJECT.md (updated 2026-12-20)
+See: .paul/PROJECT.md (updated 2026-12-22)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** Finish v0.3 Swift 6 Migration; all phases are done
+**Current focus:** Choose the next milestone
 
 ## Current Position
 
-Milestone: v0.3 Swift 6 Migration (v0.3.0)
-Phase: 6 of 6 (Move to @Observable) — Complete
-Plan: 06-02 complete
-Status: Milestone ready to complete, once PR 53 is merged
-Last activity: 2026-12-20 00:12 — Phase 6 complete
+Milestone: Awaiting next milestone
+Version: v0.3.0
+Phase: None active
+Plan: None
+Status: Milestone v0.3 Swift 6 Migration complete — ready for next
+Last activity: 2026-12-22 22:12 — Milestone completed
 
 Progress:
-- Milestone: [██████████] 100% (6 of 6 phases)
-- Phase 6: [██████████] 100% (2 of 2 plans)
+- v0.3 Swift 6 Migration: [██████████] 100% ✓
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Phase 6 complete]
+  ○        ○        ○     [Milestone complete - ready for next]
 ```
 
 ## Accumulated Context
@@ -57,7 +57,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 | Issue | Origin | Effort | Revisit |
 |-------|--------|--------|---------|
-| Correct "Occcam News" to "Occam News" | Init | M | After the Swift 6 milestone |
+| Correct "Occcam News" to "Occam News" | Init | M | Now unblocked |
 | Update the README's framework rule | Init | S | Any time |
 | `PlistStore.load()` hides read errors, so one unreadable file can be overwritten | Phase 1 | S | Now unblocked |
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
@@ -65,7 +65,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
 | The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
-| Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | After the week of 2026-12-15 |
+| Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | Now; that week is over |
 
 ### Skill Audit
 
@@ -90,21 +90,22 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
-| Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on after this week |
+| Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on |
 | The GNews key allows 100 requests a day | Repeated live checks can use it up | Use `RateLimitedClient` or sample articles for testing |
 
 ### Git State
 
-Branch: fix/request-limit (06-02), PR 53 open
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 (06-01)
+Branch: main
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6)
+Tag: 0.3.0 is to be created on `main` once the milestone's PR is merged
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-20 00:12
-Stopped at: Phase 6 complete
-Next action: Merge PR 53, then run /paul:complete-milestone
-Resume file: .paul/phases/06-move-to-observable/06-02-SUMMARY.md
+Last session: 2026-12-22 22:12
+Stopped at: Milestone v0.3 Swift 6 Migration complete
+Next action: Merge the milestone's PR and tag 0.3.0, then /paul:discuss-milestone or /paul:milestone
+Resume file: .paul/MILESTONES.md
 
 ---
 *STATE.md — Updated after every significant action*
