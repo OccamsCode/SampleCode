@@ -15,20 +15,18 @@ status = "in_progress"
 phases = 2
 
 [phase]
-number = 7
-name = "Remove the causes"
+number = 8
+name = "Keep it that way"
 status = "not_started"
 plans_completed = 0
 
 [loop]
-position = "APPLY"
-plan = "07-01"
-plan_path = "phases/07-remove-the-causes/07-01-PLAN.md"
+position = "IDLE"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 9
-total_phases = 6
-last_activity = "2026-12-22T23:05:25Z"
+total_plans = 10
+total_phases = 7
+last_activity = "2026-12-22T23:17:28Z"
