@@ -22,7 +22,7 @@ The project builds with no warnings, and new ones can't slip in.
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 7 | Remove the causes | 0/1 | Planning | - |
+| 7 | Remove the causes | 0/1 | Applied | - |
 | 8 | Keep it that way | TBD | Not started | - |
 
 ## Phase Details
