@@ -83,7 +83,7 @@ extension ArticleImageView: View {
             case .success(let image):
                 image
                     .resizable()
-                    .aspectRatio(contentMode: .fill)
+                    .scaledToFill()
             case .failure:
                 Image(systemName: "photo")
                     .imageScale(.large)

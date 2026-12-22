@@ -32,7 +32,9 @@ struct NewsRepository {
 
 extension NewsRepository: TopHeadlinesRepository {
     /// Runs in the background, so decoding and mapping never block the main thread.
-    @concurrent func fetchTopHeadlines(inCategory category: NewsCategory) async throws -> Result<[Article], RequestError> {
+    @concurrent func fetchTopHeadlines(
+        inCategory category: NewsCategory
+    ) async throws -> Result<[Article], RequestError> {
         let request = TopHeadlinesRequest(category)
         try await spacer.waitForTurn()
         let response = try await client.asyncRequest(with: request)
