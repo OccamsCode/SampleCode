@@ -57,6 +57,7 @@ about: "Occam News"
 
 All 47 tests pass, four of them new, and each new test was seen failing first. Clean Debug and Release builds have no concurrency warnings.
 The app was tried with sample articles and the same limit. No request was rejected.
+On 2026-12-22 it was also tried with live articles and a new key: headlines, category change and search on iPhone, and quick category changes on iPad. GNews never answered 429.
 
 ## Task Commits
 
@@ -88,7 +89,7 @@ None new.
 
 | Issue | Resolution |
 |-------|------------|
-| GNews rejects the local API key (401) | Open. Live articles weren't checked; the key needs replacing in `Secrets.xcconfig` |
+| GNews rejects the local API key (401) | Fixed on 2026-12-22 with a new key. It allows 100 requests a day |
 
 ## Next Phase Readiness
 

@@ -91,7 +91,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
 | Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on after this week |
-| GNews rejects the local API key (401, "doesn't match any account") | Phase 6 was tried with sample articles, not live ones | Put the current key in `Secrets.xcconfig` |
+| The GNews key allows 100 requests a day | Repeated live checks can use it up | Use `RateLimitedClient` or sample articles for testing |
 
 ### Git State
 
