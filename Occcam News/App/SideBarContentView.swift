@@ -22,25 +22,12 @@ struct SideBarContentView<DetailContent: View>: View {
     @ViewBuilder let detailContent: (MenuItem) -> DetailContent
 
     var body: some View {
-        if #available(iOS 16.0, *) {
-            NavigationSplitView {
-                MenuItem.ListView(selection: selection) { menuItem in
-                        Label(menuItem.text, systemImage: menuItem.systemImage)
-                    }
-            } detail: {
-                detailContent(MenuItem(selection.wrappedValue) ?? .category(.general))
+        NavigationSplitView {
+            MenuItem.ListView(selection: selection) { menuItem in
+                Label(menuItem.text, systemImage: menuItem.systemImage)
             }
-        } else {
-            NavigationView {
-                ZStack {
-                    MenuItem.NavigationLinkView(selection: selection, destination: detailContent) {
-                        EmptyView()
-                    }
-                    MenuItem.ListView(selection: selection) {
-                        MenuItem.ListRowView(menuItem: $0, selection: selection)
-                    }
-                }
-            }
+        } detail: {
+            detailContent(MenuItem(selection.wrappedValue) ?? .category(.general))
         }
     }
 }
