@@ -17,10 +17,10 @@ See: .paul/PROJECT.md (updated 2026-12-22)
 
 Milestone: v0.4 Warning-Free Build
 Version: v0.4.0
-Phase: 7 of 8 (Remove the causes), the first of two in this milestone — Planning
-Plan: 07-01 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-22 22:54 — Created .paul/phases/07-remove-the-causes/07-01-PLAN.md
+Phase: 7 of 8 (Remove the causes), the first of two in this milestone — Applied
+Plan: 07-01 applied, awaiting UNIFY
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-22 23:05 — Applied 07-01
 
 Progress:
 - v0.4 Warning-Free Build: [░░░░░░░░░░] 0%
@@ -31,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [Applied, ready for UNIFY]
 ```
 
 ## Accumulated Context
@@ -64,6 +64,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on, after phase 8 |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
+| A very wide article image pushes its row's text off the screen, on iPhone and iPad | Phase 7 | S | Soon: readers can see it. `minWidth: 0` on the image's frame should fix it |
+| `MenuItem.ListView` takes a closure for its rows, but only one kind is left | Phase 7 | S | Any time |
 | The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
 | Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | Phase 8 |
@@ -86,6 +88,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /swift-code-review (06-01) | ✓ | Written report: approve |
 | /mattpocock-skills:tdd (06-02) | ✓ | Red then green for each test |
 | /swift-code-review (06-02) | ✓ | Written report: approve |
+| /swift-code-review (07-01) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
@@ -97,7 +100,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/remove-warnings (07-01), not pushed
+Branch: refactor/remove-warnings (07-01), PR open
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6)
 Milestone PRs: 54 (v0.3 completed), 55 (v0.4 created)
 Tag: 0.3.0, on `ba877fa`
@@ -105,9 +108,9 @@ Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-22 22:54
-Stopped at: Plan 07-01 created
-Next action: Review and approve the plan, then run /paul:apply .paul/phases/07-remove-the-causes/07-01-PLAN.md
+Last session: 2026-12-22 23:05
+Stopped at: Plan 07-01 applied
+Next action: Run /paul:unify .paul/phases/07-remove-the-causes/07-01-PLAN.md, then merge the PR
 Resume file: .paul/phases/07-remove-the-causes/07-01-PLAN.md
 
 ---

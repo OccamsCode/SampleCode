@@ -21,7 +21,7 @@ status = "not_started"
 plans_completed = 0
 
 [loop]
-position = "PLAN"
+position = "APPLY"
 plan = "07-01"
 plan_path = "phases/07-remove-the-causes/07-01-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 9
 total_phases = 6
-last_activity = "2026-12-22T22:54:46Z"
+last_activity = "2026-12-22T23:05:25Z"
