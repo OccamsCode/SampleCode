@@ -22,7 +22,7 @@ The project builds with no warnings, and new ones can't slip in.
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 7 | Remove the causes | TBD | Not started | - |
+| 7 | Remove the causes | 0/1 | Planning | - |
 | 8 | Keep it that way | TBD | Not started | - |
 
 ## Phase Details
@@ -42,7 +42,8 @@ The project builds with no warnings, and new ones can't slip in.
 
 Try the iPad sidebar and the article images afterwards.
 
-**Plans:** TBD (defined during `/paul:plan`)
+**Plans:**
+- [ ] 07-01: Remove the causes of all 7 warnings
 
 ### Phase 8: Keep it that way
 
