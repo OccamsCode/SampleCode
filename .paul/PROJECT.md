@@ -23,9 +23,9 @@ Clear, well-explained code comes before extra features.
 | Attribute | Value |
 |-----------|-------|
 | Type | Application |
-| Version | 1.0 in Xcode; latest git tag is 0.2.0 |
+| Version | 0.3.0 (the Xcode project still says 1.0) |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-20 |
+| Last Updated | 2026-12-22 |
 
 ## Requirements
 
@@ -38,6 +38,8 @@ Clear, well-explained code comes before extra features.
 - Sidebar layout on iPad and in landscape
 
 ### Validated (Shipped)
+
+Phases 1 to 6 are the v0.3 Swift 6 Migration.
 
 - [x] All core features above
 - [x] Older responses no longer replace newer ones, and saved bookmarks are no longer lost (PR 45)
@@ -56,16 +58,10 @@ None yet.
 
 ### Planned (Next)
 
-**This milestone: Swift 6 migration**
-- [x] Swift 6 mode for all three targets, with no concurrency warnings (phase 4)
-- [x] Move the UI models to `@Observable` (phase 6)
-- [x] Make Poppify's value types `Sendable` (phase 5)
-- [x] Replace the Injection package with initialiser injection (phase 2)
-- [x] Remove the unused Swifter package (phase 2)
-
-**Later**
 - [ ] Correct the spelling from "Occcam News" to "Occam News". This covers the app name, target, scheme, folder, module and file headers. Decide on the bundle ID separately: changing it makes iOS treat the app as new, so existing installs would lose their bookmarks.
 - [ ] Update the README's "No 3rd Frameworks" section to match the rule below
+- [ ] Turn CI's build workflow back on, with Xcode 26 or later
+- [ ] Report read errors from `PlistStore` instead of hiding them, so an unreadable file isn't overwritten
 - [ ] From the README: Dark Mode, Dynamic Type, VoiceOver, UI tests, localisation, image caching, removing magic strings and numbers, and wider iPad, macOS and tvOS support
 
 ### Out of Scope
@@ -107,6 +103,8 @@ None yet.
 | Read API dates as ISO 8601 | A `DateFormatter` used the device's calendar, so dates were wrong in some regions | 2026-12-17 | Active |
 | The app owns its status code and decoding errors, in `NewsError` | The app makes those checks, and Poppify 1.1.1 removed those errors | 2026-12-18 | Active |
 | Space requests for GNews's Free plan, one per second | Faster requests are answered with a 429 error | 2026-12-19 | Active; revisit on a paid plan |
+| A UI model's `init` only assigns; loading is called from `.task` | `@State` can recreate models, which would read files again | 2026-12-19 | Active |
+| The saved setting is the only owner of the selected category | Two owners meant two requests for one change | 2026-12-19 | Active |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
 
@@ -115,10 +113,10 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
 | Swift 6 mode | All three targets, no concurrency warnings | All three targets in Swift 6 mode; no concurrency warnings | Achieved |
-| Unit tests | All passing | 47 of 47 | On track |
+| Unit tests | All passing | 47 of 47 | Achieved |
 | Code coverage | Over 65% | Not measured recently | Unknown |
-| Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor | On track |
-| CI | Build and tests pass on every PR | Turned off the week of 2026-12-15 | At risk |
+| Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor, without a test | On track |
+| CI | Build and tests pass on every PR | Build workflow off since the week of 2026-12-15 | At risk |
 
 ## Tech Stack / Tools
 
@@ -131,7 +129,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
 | Tests | XCTest | 47 unit tests, no UI tests yet |
-| CI | GitHub Actions | Build workflow off this week |
+| CI | GitHub Actions | Build workflow is off |
 
 ## Specialized Flows
 
@@ -149,4 +147,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-20 after Phase 6*
+*Last updated: 2026-12-22 after v0.3 Swift 6 Migration*
