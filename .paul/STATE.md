@@ -11,26 +11,26 @@ about: "Occam News"
 See: .paul/PROJECT.md (updated 2026-12-22)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** Choose the next milestone
+**Current focus:** v0.4 Warning-Free Build: no warnings, and new ones can't slip in
 
 ## Current Position
 
-Milestone: Awaiting next milestone
-Version: v0.3.0
-Phase: None active
-Plan: None
-Status: Milestone v0.3 Swift 6 Migration complete — ready for next
-Last activity: 2026-12-22 22:12 — Milestone completed
+Milestone: v0.4 Warning-Free Build
+Version: v0.4.0
+Phase: 7 of 8 (Remove the causes), the first of two in this milestone
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-22 22:49 — Milestone created
 
 Progress:
-- v0.3 Swift 6 Migration: [██████████] 100% ✓
+- v0.4 Warning-Free Build: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Milestone complete - ready for next]
+  ○        ○        ○     [Ready for first PLAN]
 ```
 
 ## Accumulated Context
@@ -60,12 +60,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Correct "Occcam News" to "Occam News" | Init | M | Now unblocked |
 | Update the README's framework rule | Init | S | Any time |
 | `PlistStore.load()` hides read errors, so one unreadable file can be overwritten | Phase 1 | S | Now unblocked |
-| Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on |
+| Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | When CI is back on, after phase 8 |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
 | The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
-| Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | Now; that week is over |
+| Turn CI's build workflow back on, with Xcode 26 or later (`@concurrent` needs it) | Before init | S | Phase 8 |
 
 ### Skill Audit
 
@@ -90,22 +90,24 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
-| Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on |
+| Phase 1: CI's build workflow is off | PRs rely on local builds and tests | Turn it back on in phase 8 |
 | The GNews key allows 100 requests a day | Repeated live checks can use it up | Use `RateLimitedClient` or sample articles for testing |
+| SwiftLint is a manual install on this Mac: Homebrew has no ready-made version for Intel | It won't update itself, and another version may report differently | Download new versions from its GitHub releases |
 
 ### Git State
 
 Branch: main
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6)
-Tag: 0.3.0 is to be created on `main` once the milestone's PR is merged
+Milestone PR: 54 (v0.3 completed)
+Tag: 0.3.0, on `ba877fa`
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-22 22:12
-Stopped at: Milestone v0.3 Swift 6 Migration complete
-Next action: Merge the milestone's PR and tag 0.3.0, then /paul:discuss-milestone or /paul:milestone
-Resume file: .paul/MILESTONES.md
+Last session: 2026-12-22 22:49
+Stopped at: Milestone v0.4 created, ready to plan
+Next action: /paul:plan for phase 7
+Resume file: .paul/ROADMAP.md
 
 ---
 *STATE.md — Updated after every significant action*

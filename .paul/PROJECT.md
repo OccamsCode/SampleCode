@@ -54,13 +54,15 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration.
 
 ### Active (In Progress)
 
-None yet.
+**v0.4 Warning-Free Build**
+- [ ] No Swift or SwiftLint warnings in Debug and Release builds (phase 7)
+- [ ] Swift warnings fail the build (phase 8)
+- [ ] CI's build workflow back on, with Xcode 26 or later (phase 8)
 
 ### Planned (Next)
 
 - [ ] Correct the spelling from "Occcam News" to "Occam News". This covers the app name, target, scheme, folder, module and file headers. Decide on the bundle ID separately: changing it makes iOS treat the app as new, so existing installs would lose their bookmarks.
 - [ ] Update the README's "No 3rd Frameworks" section to match the rule below
-- [ ] Turn CI's build workflow back on, with Xcode 26 or later
 - [ ] Report read errors from `PlistStore` instead of hiding them, so an unreadable file isn't overwritten
 - [ ] From the README: Dark Mode, Dynamic Type, VoiceOver, UI tests, localisation, image caching, removing magic strings and numbers, and wider iPad, macOS and tvOS support
 
@@ -117,6 +119,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor, without a test | On track |
 | CI | Build and tests pass on every PR | Build workflow off since the week of 2026-12-15 | At risk |
+| Build warnings | None from Swift or SwiftLint | 7 on 2026-12-22 | In progress |
 
 ## Tech Stack / Tools
 
@@ -147,4 +150,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-22 after v0.3 Swift 6 Migration*
+*Last updated: 2026-12-22, v0.4 Warning-Free Build created*
