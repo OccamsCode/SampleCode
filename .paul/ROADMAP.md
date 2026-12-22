@@ -14,7 +14,7 @@ Occam News shows how a modern SwiftUI app is designed, built and tested. Work is
 
 **v0.4 Warning-Free Build** (v0.4.0)
 Status: 🚧 In Progress
-Phases: 0 of 2 complete
+Phases: 1 of 2 complete
 
 The project builds with no warnings, and new ones can't slip in.
 
@@ -22,7 +22,7 @@ The project builds with no warnings, and new ones can't slip in.
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 7 | Remove the causes | 0/1 | Applied | - |
+| 7 | Remove the causes | 1/1 | ✅ Complete | 2026-12-22 |
 | 8 | Keep it that way | TBD | Not started | - |
 
 ## Phase Details
@@ -43,13 +43,13 @@ The project builds with no warnings, and new ones can't slip in.
 Try the iPad sidebar and the article images afterwards.
 
 **Plans:**
-- [ ] 07-01: Remove the causes of all 7 warnings
+- [x] 07-01: Remove the causes of all 7 warnings
 
 ### Phase 8: Keep it that way
 
 **Goal:** Swift warnings fail the build, and CI builds and tests every PR.
 **Depends on:** Phase 7
-**Scope:** Turn CI's build workflow back on with Xcode 26 or later, and make its check required again. Decide whether SwiftLint's warnings should fail the build too. Check whether CI uses a real GNews key, because each test run sends a request.
+**Scope:** Turn CI's build workflow back on with Xcode 26 or later, and make its check required again. Decide whether SwiftLint's warnings should fail the build too; its errors already do. Check whether CI uses a real GNews key, because each test run sends a request.
 
 **Plans:** TBD (defined during `/paul:plan`)
 
@@ -79,4 +79,4 @@ Full details: [v0.3.0 roadmap](milestones/v0.3.0-ROADMAP.md)
 
 ---
 *Roadmap created: 2026-12-16*
-*Last updated: 2026-12-22, v0.4 Warning-Free Build created*
+*Last updated: 2026-12-22 after Phase 7*
