@@ -17,22 +17,22 @@ See: .paul/PROJECT.md (updated 2026-12-22)
 
 Milestone: v0.4 Warning-Free Build
 Version: v0.4.0
-Phase: 8 of 8 (Keep it that way), the second of two in this milestone — Not started
-Plan: Not started
-Status: Ready to plan, once PR 56 is merged
-Last activity: 2026-12-22 23:17 — Phase 7 complete, moved to phase 8
+Phase: 8 of 8 (Keep it that way), the second of two in this milestone — Planning
+Plan: 08-01 created, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-22 23:27 — Created .paul/phases/08-keep-it-that-way/08-01-PLAN.md
 
 Progress:
 - v0.4 Warning-Free Build: [█████░░░░░] 50% (1 of 2 phases)
 - Phase 7: [██████████] 100% (1 of 1 plan)
-- Phase 8: [░░░░░░░░░░] 0%
+- Phase 8: [░░░░░░░░░░] 0% (0 of 1 plan)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Phase 7 complete, ready for the next PLAN]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -54,6 +54,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 6: a model's `init` only assigns; loading is a repeatable function called from `.task` | 6 | `@State` can recreate models without reading files |
 | Phase 6: requests are spaced for GNews's Free plan, one per second | 6 | Quick taps no longer end in a 429 |
 | Phase 6: the saved setting is the only owner of the selected category | 6 | One model handles every category |
+| Phase 8: SwiftLint's warnings fail CI, not builds in Xcode | 8 | Style problems never stop the app running, but can't be merged |
 
 ### Deferred Issues
 
@@ -101,18 +102,18 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: refactor/remove-warnings (07-01), PR 56 open
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6)
+Branch: ci/fail-on-warnings (08-01), not pushed
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6), 56 (phase 7)
 Milestone PRs: 54 (v0.3 completed), 55 (v0.4 created)
 Tag: 0.3.0, on `ba877fa`
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-22 23:17
-Stopped at: Phase 7 complete, ready to plan phase 8
-Next action: Merge PR 56, then run /paul:plan for phase 8
-Resume file: .paul/ROADMAP.md
+Last session: 2026-12-22 23:27
+Stopped at: Plan 08-01 created
+Next action: Review and approve the plan, then run /paul:apply .paul/phases/08-keep-it-that-way/08-01-PLAN.md
+Resume file: .paul/phases/08-keep-it-that-way/08-01-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*

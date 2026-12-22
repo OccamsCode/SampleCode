@@ -23,7 +23,7 @@ The project builds with no warnings, and new ones can't slip in.
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 7 | Remove the causes | 1/1 | ✅ Complete | 2026-12-22 |
-| 8 | Keep it that way | TBD | Not started | - |
+| 8 | Keep it that way | 0/1 | Planning | - |
 
 ## Phase Details
 
@@ -49,9 +49,10 @@ Try the iPad sidebar and the article images afterwards.
 
 **Goal:** Swift warnings fail the build, and CI builds and tests every PR.
 **Depends on:** Phase 7
-**Scope:** Turn CI's build workflow back on with Xcode 26 or later, and make its check required again. Decide whether SwiftLint's warnings should fail the build too; its errors already do. Check whether CI uses a real GNews key, because each test run sends a request.
+**Scope:** Turn CI's build workflow back on with Xcode 26 or later, and make its check required again. SwiftLint's warnings fail CI but not builds in Xcode, where its errors already do. CI has no real GNews key, so its requests don't use the daily limit.
 
-**Plans:** TBD (defined during `/paul:plan`)
+**Plans:**
+- [ ] 08-01: Fail on Swift warnings, and require CI on every PR
 
 ### Constraints
 
@@ -79,4 +80,4 @@ Full details: [v0.3.0 roadmap](milestones/v0.3.0-ROADMAP.md)
 
 ---
 *Roadmap created: 2026-12-16*
-*Last updated: 2026-12-22 after Phase 7*
+*Last updated: 2026-12-22, plan 08-01 created*
