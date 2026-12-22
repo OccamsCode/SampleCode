@@ -1,5 +1,5 @@
 name = "Occam News"
-version = "0.3.0"
+version = "0.4.0"
 status = "active"
 path = "."
 tags = []
@@ -9,16 +9,16 @@ version = "1.4.0"
 source = "https://chrisai.cv/skool"
 
 [milestone]
-name = "v0.3 Swift 6 Migration"
-version = "0.3.0"
-status = "complete"
-phases = 6
+name = "v0.4 Warning-Free Build"
+version = "0.4.0"
+status = "in_progress"
+phases = 2
 
 [phase]
-number = 6
-name = "Move to @Observable"
-status = "complete"
-plans_completed = 2
+number = 7
+name = "Remove the causes"
+status = "not_started"
+plans_completed = 0
 
 [loop]
 position = "IDLE"
@@ -29,4 +29,4 @@ groom = true
 [stats]
 total_plans = 9
 total_phases = 6
-last_activity = "2026-12-22T22:12:31Z"
+last_activity = "2026-12-22T22:49:24Z"

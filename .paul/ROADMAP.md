@@ -12,13 +12,51 @@ Occam News shows how a modern SwiftUI app is designed, built and tested. Work is
 
 ## Current Milestone
 
-**v0.3 Swift 6 Migration** (v0.3.0)
-Status: ✅ Complete
-Completed: 2026-12-22
+**v0.4 Warning-Free Build** (v0.4.0)
+Status: 🚧 In Progress
+Phases: 0 of 2 complete
 
-## Next Milestone
+The project builds with no warnings, and new ones can't slip in.
 
-Run `/paul:discuss-milestone` or `/paul:milestone` to define it. Phase numbers continue from 7.
+## Phases
+
+| Phase | Name | Plans | Status | Completed |
+|-------|------|-------|--------|-----------|
+| 7 | Remove the causes | TBD | Not started | - |
+| 8 | Keep it that way | TBD | Not started | - |
+
+## Phase Details
+
+### Phase 7: Remove the causes
+
+**Goal:** Clean Debug and Release builds show no Swift or SwiftLint warnings.
+**Depends on:** Nothing
+**Scope:** The 7 warnings found on 2026-12-22, with Xcode 26.1 and SwiftLint 0.65.1:
+
+| Warning | Where | Fix |
+|---------|-------|-----|
+| `ContentUnavailableView` is deprecated (4) | `BPContentUnavailableView.swift` | Delete the file; only its own previews use it |
+| Old `NavigationLink` initialiser (1) | `MenuItemView.swift` | Delete the fallback for iOS 15 and earlier in `SideBarContentView.swift`, with `NavigationLinkView` and `ListRowView`; the app needs iOS 17 |
+| `line_length` (1) | `NewsRepository.swift:35` | Shorten the line from 123 characters to 120 or fewer |
+| `legacy_swiftui_aspect_ratio` (1) | `ArticleRowView.swift:86` | Use `scaledToFit()` or `scaledToFill()` |
+
+Try the iPad sidebar and the article images afterwards.
+
+**Plans:** TBD (defined during `/paul:plan`)
+
+### Phase 8: Keep it that way
+
+**Goal:** Swift warnings fail the build, and CI builds and tests every PR.
+**Depends on:** Phase 7
+**Scope:** Turn CI's build workflow back on with Xcode 26 or later, and make its check required again. Decide whether SwiftLint's warnings should fail the build too. Check whether CI uses a real GNews key, because each test run sends a request.
+
+**Plans:** TBD (defined during `/paul:plan`)
+
+### Constraints
+
+- Fix causes and never silence warnings, as in v0.3
+- Xcode's "Metadata extraction skipped" notice stays: the app doesn't use App Intents
+- Replacing `NavigationView` in the iPhone tabs isn't included. Xcode doesn't warn about it yet
 
 ## Completed Milestones
 
@@ -40,4 +78,4 @@ Full details: [v0.3.0 roadmap](milestones/v0.3.0-ROADMAP.md)
 
 ---
 *Roadmap created: 2026-12-16*
-*Last updated: 2026-12-22 after v0.3 Swift 6 Migration*
+*Last updated: 2026-12-22, v0.4 Warning-Free Build created*
