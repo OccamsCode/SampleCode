@@ -23,7 +23,7 @@ The project builds with no warnings, and new ones can't slip in.
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 7 | Remove the causes | 1/1 | ✅ Complete | 2026-12-22 |
-| 8 | Keep it that way | 0/1 | Planning | - |
+| 8 | Keep it that way | 0/1 | Applied | - |
 
 ## Phase Details
 

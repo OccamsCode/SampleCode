@@ -17,10 +17,10 @@ See: .paul/PROJECT.md (updated 2026-12-22)
 
 Milestone: v0.4 Warning-Free Build
 Version: v0.4.0
-Phase: 8 of 8 (Keep it that way), the second of two in this milestone — Planning
-Plan: 08-01 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-22 23:27 — Created .paul/phases/08-keep-it-that-way/08-01-PLAN.md
+Phase: 8 of 8 (Keep it that way), the second of two in this milestone — Applied
+Plan: 08-01 applied, except making the CI check required, which waits for a second passing run
+Status: APPLY almost complete
+Last activity: 2026-12-23 01:13 — Applied 08-01; CI passed for the first time
 
 Progress:
 - v0.4 Warning-Free Build: [█████░░░░░] 50% (1 of 2 phases)
@@ -32,7 +32,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ○     [Applied, except the required check]
 ```
 
 ## Accumulated Context
@@ -91,6 +91,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /mattpocock-skills:tdd (06-02) | ✓ | Red then green for each test |
 | /swift-code-review (06-02) | ✓ | Written report: approve |
 | /swift-code-review (07-01) | ✓ | Written report: approve |
+| /swift-code-review (08-01) | ✓ | Written report: approve. Needed after all, for the test fix |
 
 ### Blockers/Concerns
 
@@ -102,7 +103,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: ci/fail-on-warnings (08-01), not pushed
+Branch: ci/fail-on-warnings (08-01), PR 57 open
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6), 56 (phase 7)
 Milestone PRs: 54 (v0.3 completed), 55 (v0.4 created)
 Tag: 0.3.0, on `ba877fa`
@@ -110,9 +111,9 @@ Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-22 23:27
-Stopped at: Plan 08-01 created
-Next action: Review and approve the plan, then run /paul:apply .paul/phases/08-keep-it-that-way/08-01-PLAN.md
+Last session: 2026-12-23 01:13
+Stopped at: Plan 08-01 applied, except the required check
+Next action: Once CI passes again, make "Build and test" required on main, then run /paul:unify
 Resume file: .paul/phases/08-keep-it-that-way/08-01-PLAN.md
 
 ---
