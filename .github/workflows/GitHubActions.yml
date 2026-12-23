@@ -50,11 +50,15 @@ jobs:
       - name: Lint
         run: swiftlint lint --strict
 
+      # Waits for the simulator service, which can take minutes to start on a new Mac
+      - name: List simulators
+        run: xcrun simctl list devices available
+
       - name: Build for testing
-        run: xcodebuild build-for-testing -scheme "$SCHEME" -destination "$TEST_DESTINATION"
+        run: xcodebuild build-for-testing -scheme "$SCHEME" -destination "$TEST_DESTINATION" -destination-timeout 300
 
       - name: Test
-        run: xcodebuild test-without-building -scheme "$SCHEME" -destination "$TEST_DESTINATION"
+        run: xcodebuild test-without-building -scheme "$SCHEME" -destination "$TEST_DESTINATION" -destination-timeout 300
 
       - name: Build Release
         run: xcodebuild build -scheme "$SCHEME" -configuration Release -destination "generic/platform=iOS Simulator"
