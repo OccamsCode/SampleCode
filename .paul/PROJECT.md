@@ -25,7 +25,7 @@ Clear, well-explained code comes before extra features.
 | Type | Application |
 | Version | 0.3.0 (the Xcode project still says 1.0) |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-23 |
 
 ## Requirements
 
@@ -52,13 +52,14 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration. Phase 7 onwards is the v0.4 Warnin
 - [x] UI models use `@Observable`, and article previews work again — Phase 6 (PR 52)
 - [x] Quick category changes and refreshes stay within GNews's limit of one request per second — Phase 6 (PR 53)
 - [x] No Swift or SwiftLint warnings in Debug and Release builds — Phase 7 (PR 56)
+- [x] Swift warnings fail the build, and CI must pass before a pull request can merge — Phase 8 (PR 57)
 
 ### Active (In Progress)
 
 **v0.4 Warning-Free Build**
 - [x] No Swift or SwiftLint warnings in Debug and Release builds (phase 7)
-- [ ] Swift warnings fail the build (phase 8)
-- [ ] CI's build workflow back on, with Xcode 26 or later (phase 8)
+- [x] Swift warnings fail the build (phase 8)
+- [x] CI's build workflow back on, with Xcode 26 or later (phase 8)
 
 ### Planned (Next)
 
@@ -109,6 +110,8 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration. Phase 7 onwards is the v0.4 Warnin
 | Space requests for GNews's Free plan, one per second | Faster requests are answered with a 429 error | 2026-12-19 | Active; revisit on a paid plan |
 | A UI model's `init` only assigns; loading is called from `.task` | `@State` can recreate models, which would read files again | 2026-12-19 | Active |
 | The saved setting is the only owner of the selected category | Two owners meant two requests for one change | 2026-12-19 | Active |
+| SwiftLint's warnings fail CI, not builds in Xcode | Style problems shouldn't stop the app running | 2026-12-22 | Active |
+| CI runs on GitHub's Intel Macs | Apple silicon ones were too often unavailable | 2026-12-23 | Active; revisit when GitHub has more |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
 
@@ -120,8 +123,8 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Unit tests | All passing | 47 of 47 | Achieved |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor, without a test | On track |
-| CI | Build and tests pass on every PR | Build workflow off since the week of 2026-12-15 | At risk |
-| Build warnings | None from Swift or SwiftLint | None on 2026-12-22 | Achieved; phase 8 will keep it that way |
+| CI | Build and tests pass on every PR | Required on `main`; two passes in a row | Achieved |
+| Build warnings | None from Swift or SwiftLint | None, and CI rejects new ones | Achieved |
 
 ## Tech Stack / Tools
 
@@ -134,7 +137,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
 | Tests | XCTest | 47 unit tests, no UI tests yet |
-| CI | GitHub Actions | Build workflow is off |
+| CI | GitHub Actions | Intel Mac, Xcode 26.2, SwiftLint 0.65.1 |
 
 ## Specialized Flows
 
@@ -152,4 +155,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-22 after Phase 7*
+*Last updated: 2026-12-23 after Phase 8*

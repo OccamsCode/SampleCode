@@ -13,8 +13,8 @@ Occam News shows how a modern SwiftUI app is designed, built and tested. Work is
 ## Current Milestone
 
 **v0.4 Warning-Free Build** (v0.4.0)
-Status: 🚧 In Progress
-Phases: 1 of 2 complete
+Status: All phases complete
+Phases: 2 of 2 complete
 
 The project builds with no warnings, and new ones can't slip in.
 
@@ -23,7 +23,7 @@ The project builds with no warnings, and new ones can't slip in.
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 7 | Remove the causes | 1/1 | ✅ Complete | 2026-12-22 |
-| 8 | Keep it that way | 0/1 | Applied | - |
+| 8 | Keep it that way | 1/1 | ✅ Complete | 2026-12-23 |
 
 ## Phase Details
 
@@ -52,7 +52,7 @@ Try the iPad sidebar and the article images afterwards.
 **Scope:** Turn CI's build workflow back on with Xcode 26 or later, and make its check required again. SwiftLint's warnings fail CI but not builds in Xcode, where its errors already do. CI has no real GNews key, so its requests don't use the daily limit.
 
 **Plans:**
-- [ ] 08-01: Fail on Swift warnings, and require CI on every PR
+- [x] 08-01: Fail on Swift warnings, and require CI on every PR
 
 ### Constraints
 
@@ -80,4 +80,4 @@ Full details: [v0.3.0 roadmap](milestones/v0.3.0-ROADMAP.md)
 
 ---
 *Roadmap created: 2026-12-16*
-*Last updated: 2026-12-22, plan 08-01 created*
+*Last updated: 2026-12-23 after Phase 8*
