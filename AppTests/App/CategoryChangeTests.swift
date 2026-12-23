@@ -37,20 +37,27 @@ final class CategoryChangeTests: XCTestCase {
                                                               file: StaticString = #filePath,
                                                               line: UInt = #line) async throws {
         let client = RateLimitedClient()
+        let spacer = ControlledSpacer()
         choose(.general)
-        try show(RootContentView(repository: NewsRepository(client: client)), in: sizeClass)
+        try show(RootContentView(repository: NewsRepository(client: client, spacer: spacer)), in: sizeClass)
         try await waitUntil("general is requested", file: file, line: line) { await client.requested == ["general"] }
 
-        for category in [NewsCategory.sports, .science, .health] {
+        await spacer.holdRequests()
+        for (index, category) in [NewsCategory.sports, .science, .health].enumerated() {
             choose(category)
-            try await Task.sleep(for: .milliseconds(100))
+            try await waitUntil("\(category) asks for a turn", file: file, line: line) {
+                await spacer.askedCount == index + 2
+            }
         }
+        await spacer.releaseRequests()
         try await waitUntil("a second request is sent", file: file, line: line) { await client.requested.count > 1 }
 
+        try await allowLateResponseToArrive()
+
         let requested = await client.requested
-        let rejectedCount = await client.rejectedCount
+        let askedCount = await spacer.askedCount
         XCTAssertEqual(requested, ["general", "health"], file: file, line: line)
-        XCTAssertEqual(rejectedCount, 0, file: file, line: line)
+        XCTAssertEqual(askedCount, 4, "One change asked for more than one request", file: file, line: line)
     }
 
     private func choose(_ category: NewsCategory) {

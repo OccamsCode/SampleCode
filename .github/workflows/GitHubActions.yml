@@ -1,60 +1,64 @@
 name: iOS Build and Test
 
 on:
-  push:
-    branches: 
-    - main
-    - develop
   pull_request:
-    types:
-      - opened
-      - synchronize
+    branches:
+      - main
+  push:
     branches:
       - main
 
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run in progress
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
-    name: Build and Test, any available iPhone simulator
-    runs-on: macos-latest
+    # main requires a check with this name, so update the branch protection if you rename it
+    name: Build and test
+    # Intel, because GitHub is often short of Apple silicon Macs and runs ended without starting
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+
+    env:
+      # Fixed versions, so results only change when these do
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+      SWIFTLINT_VERSION: 0.65.1
+      SWIFTLINT_SHA256: c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0
+      TEST_DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=26.2
+      SCHEME: Occcam News
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-        
-      - uses: actions/cache@v4
-        with:
-          path: /Users/runner/Library/Developer/Xcode/DerivedData/**/SourcePackages/checkouts 
-          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
-          restore-keys: |
-            ${{ runner.os }}-spm-
+      - name: Check out
+        uses: actions/checkout@v7
 
-      - name: Set Default Scheme
+      - name: Install SwiftLint
         run: |
-          scheme_list=$(xcodebuild -list -json | tr -d "\n")
-          default=$(echo $scheme_list | ruby -e "require 'json'; puts JSON.parse(STDIN.gets)['project']['targets'][0]")
-          echo $default | cat >default
-          echo Using default scheme: $default
-          
-      - name: Build
-        env:
-          scheme: ${{ 'default' }}
-          platform: ${{ 'iOS Simulator' }}
-        run: |
-          # xcrun xctrace returns via stderr, not the expected stdout (see https://developer.apple.com/forums/thread/663959)
-          device=`xcrun xctrace list devices 2>&1 | grep -oE 'iPhone.*?[^\(]+' | head -1 | awk '{$1=$1;print}' | sed -e "s/ Simulator$//"`
-          if [ $scheme = default ]; then scheme=$(cat default); fi
-          if [ "`ls -A | grep -i \\.xcworkspace\$`" ]; then filetype_parameter="workspace" && file_to_build="`ls -A | grep -i \\.xcworkspace\$`"; else filetype_parameter="project" && file_to_build="`ls -A | grep -i \\.xcodeproj\$`"; fi
-          file_to_build=`echo $file_to_build | awk '{$1=$1;print}'`
-          xcodebuild build-for-testing -scheme "$scheme" -"$filetype_parameter" "$file_to_build" -destination "platform=$platform,name=$device"
-    
+          mkdir -p "$RUNNER_TEMP/swiftlint"
+          cd "$RUNNER_TEMP/swiftlint"
+          curl --fail --silent --show-error --location --retry 3 --output swiftlint.zip \
+            "https://github.com/realm/SwiftLint/releases/download/$SWIFTLINT_VERSION/portable_swiftlint.zip"
+          echo "$SWIFTLINT_SHA256  swiftlint.zip" | shasum --algorithm 256 --check
+          unzip -q swiftlint.zip
+          echo "$PWD" >> "$GITHUB_PATH"
+
+      # Style warnings fail here, but not when building in Xcode
+      - name: Lint
+        run: swiftlint lint --strict
+
+      # Waits for the simulator service, which can take minutes to start on a new Mac
+      - name: List simulators
+        run: xcrun simctl list devices available
+
+      - name: Build for testing
+        run: xcodebuild build-for-testing -scheme "$SCHEME" -destination "$TEST_DESTINATION" -destination-timeout 300
+
       - name: Test
-        env:
-          scheme: ${{ 'default' }}
-          platform: ${{ 'iOS Simulator' }}
-        run: |
-          # xcrun xctrace returns via stderr, not the expected stdout (see https://developer.apple.com/forums/thread/663959)
-          device=`xcrun xctrace list devices 2>&1 | grep -oE 'iPhone.*?[^\(]+' | head -1 | awk '{$1=$1;print}' | sed -e "s/ Simulator$//"`
-          if [ $scheme = default ]; then scheme=$(cat default); fi
-          if [ "`ls -A | grep -i \\.xcworkspace\$`" ]; then filetype_parameter="workspace" && file_to_build="`ls -A | grep -i \\.xcworkspace\$`"; else filetype_parameter="project" && file_to_build="`ls -A | grep -i \\.xcodeproj\$`"; fi
-          file_to_build=`echo $file_to_build | awk '{$1=$1;print}'`
-          xcodebuild test-without-building -scheme "$scheme" -"$filetype_parameter" "$file_to_build" -destination "platform=$platform,name=$device"
+        run: xcodebuild test-without-building -scheme "$SCHEME" -destination "$TEST_DESTINATION" -destination-timeout 300
+
+      - name: Build Release
+        run: xcodebuild build -scheme "$SCHEME" -configuration Release -destination "generic/platform=iOS Simulator"

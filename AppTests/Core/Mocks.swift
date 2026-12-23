@@ -111,3 +111,22 @@ struct RateLimitedClient: AsyncHTTPClient, Sendable {
             .asyncRequest(with: request)
     }
 }
+
+/// Lets requests through until the test holds them back, so a test doesn't depend on how fast the Mac is.
+actor ControlledSpacer: RequestSpacing {
+
+    private var isHolding = false
+    /// How many requests have asked to start, including any cancelled while waiting
+    private(set) var askedCount = 0
+
+    func holdRequests() { isHolding = true }
+    func releaseRequests() { isHolding = false }
+
+    func waitForTurn() async throws {
+        askedCount += 1
+        while isHolding {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        try Task.checkCancellation()
+    }
+}

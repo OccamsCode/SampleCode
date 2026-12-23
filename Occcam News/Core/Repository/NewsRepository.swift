@@ -19,11 +19,11 @@ protocol SearchNewsRepository: Sendable {
 struct NewsRepository {
     private let client: any AsyncHTTPClient & Sendable
     private let processor: any ResponseProcessor
-    private let spacer: RequestSpacer
+    private let spacer: any RequestSpacing
 
     init(client: any AsyncHTTPClient & Sendable,
          processor: any ResponseProcessor = HeadlinesResponseProcessor(),
-         spacer: RequestSpacer = RequestSpacer()) {
+         spacer: any RequestSpacing = RequestSpacer()) {
         self.client = client
         self.processor = processor
         self.spacer = spacer

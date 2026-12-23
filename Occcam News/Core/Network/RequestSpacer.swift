@@ -3,8 +3,14 @@
 //  Occcam News
 //
 
+/// Decides when each request may start.
+protocol RequestSpacing: Sendable {
+    /// Returns when the next request may start, or throws if the task is cancelled while waiting.
+    func waitForTurn() async throws
+}
+
 /// Spaces out requests to fit GNews's limit of one per second on the Free plan.
-actor RequestSpacer {
+actor RequestSpacer: RequestSpacing {
     private let interval: Duration
     private var nextTurn = ContinuousClock.now
 
