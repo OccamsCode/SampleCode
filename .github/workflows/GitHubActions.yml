@@ -20,8 +20,9 @@ jobs:
   build:
     # main requires a check with this name, so update the branch protection if you rename it
     name: Build and test
-    runs-on: macos-26
-    timeout-minutes: 30
+    # Intel, because GitHub is often short of Apple silicon Macs and runs ended without starting
+    runs-on: macos-26-intel
+    timeout-minutes: 45
 
     env:
       # Fixed versions, so results only change when these do

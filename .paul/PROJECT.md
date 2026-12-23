@@ -90,7 +90,7 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration. Phase 7 onwards is the v0.4 Warnin
 
 ### Business Constraints
 
-- Every change to `main` goes through a pull request. Merge with squash or rebase; merge commits are blocked.
+- Every change to `main` goes through a pull request. Squash is the only merge method allowed on GitHub.
 - No deadline
 
 ## Key Decisions
