@@ -8,31 +8,29 @@ about: "Occam News"
 
 ## Project Reference
 
-See: .paul/PROJECT.md (updated 2026-12-23)
+See: .paul/PROJECT.md (updated 2026-12-24)
 
 **Core value:** People assessing my work can see how I design, build and test a modern SwiftUI app, using Apple's own frameworks.
-**Current focus:** Finish v0.4 Warning-Free Build; both phases are done
+**Current focus:** Choose the next milestone
 
 ## Current Position
 
-Milestone: v0.4 Warning-Free Build
+Milestone: Awaiting next milestone
 Version: v0.4.0
-Phase: 8 of 8 (Keep it that way), the second of two in this milestone — Complete
-Plan: 08-01 complete
-Status: Milestone ready to complete, once PR 57 is merged
-Last activity: 2026-12-23 01:27 — Phase 8 complete
+Phase: None active
+Plan: None
+Status: Milestone v0.4 Warning-Free Build complete — ready for next
+Last activity: 2026-12-24 09:09 — Milestone completed
 
 Progress:
-- v0.4 Warning-Free Build: [██████████] 100% (2 of 2 phases)
-- Phase 7: [██████████] 100% (1 of 1 plan)
-- Phase 8: [██████████] 100% (1 of 1 plan)
+- v0.4 Warning-Free Build: [██████████] 100% ✓
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Phase 8 complete]
+  ○        ○        ○     [Milestone complete - ready for next]
 ```
 
 ## Accumulated Context
@@ -55,7 +53,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Phase 6: requests are spaced for GNews's Free plan, one per second | 6 | Quick taps no longer end in a 429 |
 | Phase 6: the saved setting is the only owner of the selected category | 6 | One model handles every category |
 | Phase 8: SwiftLint's warnings fail CI, not builds in Xcode | 8 | Style problems never stop the app running, but can't be merged |
-| Phase 8: CI runs on GitHub's Intel Macs | 8 | Runs start quickly and take about 15 minutes |
+| Phase 8: CI runs on GitHub's Intel Macs | 8 | Runs take about 15 minutes once a Mac is free |
 
 ### Deferred Issues
 
@@ -72,6 +70,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
 | `RepositoryRequestLimitTests` measures real time, so a slow Mac could fail it | Phase 8 | S | If it ever fails in CI |
+| CI only runs `AppTests`: `BehaviourTests` is empty, and starting its UI test runner timed out once | v0.4 completion | S | When the first UI test is added |
 
 ### Skill Audit
 
@@ -98,24 +97,24 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 | Blocker | Impact | Resolution Path |
 |---------|--------|-----------------|
-| Every pull request needs a free Intel Mac from GitHub, and GitHub will drop Intel at some point | A shortage would block merging | Move to Apple silicon when it's easier to get |
+| Every pull request needs a free Intel Mac from GitHub, and GitHub will drop Intel at some point | It has happened once: the run on `main` after PR 57 was dropped after 15 minutes without starting. On a pull request, that blocks merging | Re-run the job. If it keeps happening, compare with Apple silicon again |
 | The GNews key allows 100 requests a day | Repeated live checks can use it up | Use `RateLimitedClient` or sample articles for testing |
 | SwiftLint is a manual install on this Mac: Homebrew has no ready-made version for Intel | It won't update itself, and another version may report differently | Download new versions from its GitHub releases |
 
 ### Git State
 
-Branch: ci/fail-on-warnings (08-01), PR 57 open
-Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6), 56 (phase 7)
+Branch: docs/complete-v0.4
+Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6), 56 (phase 7), 57 (phase 8)
 Milestone PRs: 54 (v0.3 completed), 55 (v0.4 created)
-Tag: 0.3.0, on `ba877fa`
+Tag: 0.3.0, on `ba877fa`. 0.4.0 is still to be created, once this milestone is on `main`
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-23 01:27
-Stopped at: Phase 8 complete
-Next action: Merge PR 57, then run /paul:complete-milestone
-Resume file: .paul/phases/08-keep-it-that-way/08-01-SUMMARY.md
+Last session: 2026-12-24 09:09
+Stopped at: Milestone v0.4 Warning-Free Build complete
+Next action: Merge the milestone PR and tag 0.4.0, then run /paul:discuss-milestone or /paul:milestone
+Resume file: .paul/MILESTONES.md
 
 ---
 *STATE.md — Updated after every significant action*
