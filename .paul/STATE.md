@@ -70,6 +70,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
 | `RepositoryRequestLimitTests` measures real time, so a slow Mac could fail it | Phase 8 | S | If it ever fails in CI |
+| CI only runs `AppTests`: `BehaviourTests` is empty, and starting its UI test runner timed out once | v0.4 completion | S | When the first UI test is added |
 
 ### Skill Audit
 
