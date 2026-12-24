@@ -91,7 +91,9 @@ extension ArticleImageView: View {
                 fatalError()
             }
         }
-        .frame(maxWidth: .infinity,
+        // Without a minimum width, a very wide image makes the whole row wider than the screen
+        .frame(minWidth: 0,
+               maxWidth: .infinity,
                minHeight: isRegularWidth ? nil : 200,
                idealHeight: isRegularWidth ? 200 : nil,
                maxHeight: isRegularWidth ? 250 : 300)
