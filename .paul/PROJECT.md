@@ -23,9 +23,9 @@ Clear, well-explained code comes before extra features.
 | Attribute | Value |
 |-----------|-------|
 | Type | Application |
-| Version | 0.3.0 (the Xcode project still says 1.0) |
+| Version | 0.4.0 (the Xcode project still says 1.0) |
 | Status | Working app, in active development |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-24 |
 
 ## Requirements
 
@@ -39,7 +39,7 @@ Clear, well-explained code comes before extra features.
 
 ### Validated (Shipped)
 
-Phases 1 to 6 are the v0.3 Swift 6 Migration. Phase 7 onwards is the v0.4 Warning-Free Build.
+Phases 1 to 6 are the v0.3 Swift 6 Migration. Phases 7 and 8 are the v0.4 Warning-Free Build.
 
 - [x] All core features above
 - [x] Older responses no longer replace newer ones, and saved bookmarks are no longer lost (PR 45)
@@ -56,10 +56,7 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration. Phase 7 onwards is the v0.4 Warnin
 
 ### Active (In Progress)
 
-**v0.4 Warning-Free Build**
-- [x] No Swift or SwiftLint warnings in Debug and Release builds (phase 7)
-- [x] Swift warnings fail the build (phase 8)
-- [x] CI's build workflow back on, with Xcode 26 or later (phase 8)
+None, until the next milestone is chosen.
 
 ### Planned (Next)
 
@@ -111,7 +108,7 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration. Phase 7 onwards is the v0.4 Warnin
 | A UI model's `init` only assigns; loading is called from `.task` | `@State` can recreate models, which would read files again | 2026-12-19 | Active |
 | The saved setting is the only owner of the selected category | Two owners meant two requests for one change | 2026-12-19 | Active |
 | SwiftLint's warnings fail CI, not builds in Xcode | Style problems shouldn't stop the app running | 2026-12-22 | Active |
-| CI runs on GitHub's Intel Macs | Apple silicon ones were too often unavailable | 2026-12-23 | Active; revisit when GitHub has more |
+| CI runs on GitHub's Intel Macs | No Apple silicon one was free when it was set up | 2026-12-23 | Active; revisit if Intel ones keep running short |
 
 Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVERY.md)
 
@@ -123,7 +120,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Unit tests | All passing | 47 of 47 | Achieved |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor, without a test | On track |
-| CI | Build and tests pass on every PR | Required on `main`; two passes in a row | Achieved |
+| CI | Build and tests pass on every PR | Required on `main`; three passes in a row on PR 57 | Achieved |
 | Build warnings | None from Swift or SwiftLint | None, and CI rejects new ones | Achieved |
 
 ## Tech Stack / Tools
@@ -155,4 +152,4 @@ Quick Reference:
 
 ---
 *PROJECT.md — Updated when requirements or context change*
-*Last updated: 2026-12-23 after Phase 8*
+*Last updated: 2026-12-24 after v0.4 Warning-Free Build*
