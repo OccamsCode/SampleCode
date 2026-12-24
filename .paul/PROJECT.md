@@ -53,6 +53,7 @@ Phases 1 to 6 are the v0.3 Swift 6 Migration. Phases 7 and 8 are the v0.4 Warnin
 - [x] Quick category changes and refreshes stay within GNews's limit of one request per second — Phase 6 (PR 53)
 - [x] No Swift or SwiftLint warnings in Debug and Release builds — Phase 7 (PR 56)
 - [x] Swift warnings fail the build, and CI must pass before a pull request can merge — Phase 8 (PR 57)
+- [x] Very wide article images no longer push a row's text off the screen — outside a milestone
 
 ### Active (In Progress)
 
@@ -61,7 +62,7 @@ None, until the next milestone is chosen.
 ### Planned (Next)
 
 - [ ] Correct the spelling from "Occcam News" to "Occam News". This covers the app name, target, scheme, folder, module and file headers. Decide on the bundle ID separately: changing it makes iOS treat the app as new, so existing installs would lose their bookmarks.
-- [ ] Stop very wide article images pushing a row's text off the screen
+- [ ] Stop the hidden part of an article image taking taps meant for other cards on iPad
 - [ ] Update the README's "No 3rd Frameworks" section to match the rule below
 - [ ] Report read errors from `PlistStore` instead of hiding them, so an unreadable file isn't overwritten
 - [ ] From the README: Dark Mode, Dynamic Type, VoiceOver, UI tests, localisation, image caching, removing magic strings and numbers, and wider iPad, macOS and tvOS support
@@ -117,7 +118,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
 | Swift 6 mode | All three targets, no concurrency warnings | All three targets in Swift 6 mode; no concurrency warnings | Achieved |
-| Unit tests | All passing | 47 of 47 | Achieved |
+| Unit tests | All passing | 49 of 49 | Achieved |
 | Code coverage | Over 65% | Not measured recently | Unknown |
 | Non-UI work off the main actor | Decoding and file access, protected by a test | Decoding tested; file access kept off by the `PlistStore` actor, without a test | On track |
 | CI | Build and tests pass on every PR | Required on `main`; three passes in a row on PR 57 | Achieved |
@@ -133,7 +134,7 @@ Full reasoning: [Swift 6 discovery](../docs/discovery/swift6-concurrency/DISCOVE
 | Dependencies | Initialisers | Created once in `OCNApp` |
 | Storage | Plist files | Bookmarks and search history |
 | News source | GNews API | Needs an API key |
-| Tests | XCTest | 47 unit tests, no UI tests yet |
+| Tests | XCTest | 49 unit tests, no UI tests yet |
 | CI | GitHub Actions | Intel Mac, Xcode 26.2, SwiftLint 0.65.1 |
 
 ## Specialized Flows

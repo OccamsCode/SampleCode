@@ -20,7 +20,7 @@ Version: v0.4.0
 Phase: None active
 Plan: None
 Status: Milestone v0.4 Warning-Free Build complete — ready for next
-Last activity: 2026-12-24 09:09 — Milestone completed
+Last activity: 2026-12-24 22:02 — Fixed very wide article images
 
 Progress:
 - v0.4 Warning-Free Build: [██████████] 100% ✓
@@ -65,7 +65,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Date test only fails in regions like Thailand; add a test plan with a Thai configuration | Phase 1 | S | Any time: CI is back on |
 | Tapping "Clear" before saved history loads brings the saved terms back | Phase 1 | S | Low priority |
 | Loading placeholders share one ID, so SwiftUI logs a warning on each load | Phase 4 | S | Any time |
-| A very wide article image pushes its row's text off the screen, on iPhone and iPad | Phase 7 | S | Soon: readers can see it. `minWidth: 0` on the image's frame should fix it |
+| On iPad, the hidden part of a tall or wide article image takes taps meant for other cards, so tapping one card's bookmark can open another article | Wide image fix | S | Next: readers can meet it |
 | `MenuItem.ListView` takes a closure for its rows, but only one kind is left | Phase 7 | S | Any time |
 | The repository's functions return a `Result` but always throw their errors | Phase 5 | S | Any time |
 | Poppify isn't ready for Swift 6 mode itself: the closure client's completion and its URLSession test stub | Phase 5 | S | Any time |
@@ -92,6 +92,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | /swift-code-review (06-02) | ✓ | Written report: approve |
 | /swift-code-review (07-01) | ✓ | Written report: approve |
 | /swift-code-review (08-01) | ✓ | Written report: approve. Needed after all, for the test fix |
+| /mattpocock-skills:tdd (wide image fix) | ✓ | Red then green |
+| /swift-code-review (wide image fix) | ✓ | Written report: approve |
 
 ### Blockers/Concerns
 
@@ -103,17 +105,17 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Git State
 
-Branch: docs/complete-v0.4
+Branch: fix/wide-article-images, outside any milestone
 Merged PRs: 46 and 47 (phase 1), 48 (phase 2), 49 (phase 3), 50 (phase 4), 51 (phase 5, with OccamsCode/Poppify 14 and 13), 52 and 53 (phase 6), 56 (phase 7), 57 (phase 8)
-Milestone PRs: 54 (v0.3 completed), 55 (v0.4 created)
-Tag: 0.3.0, on `ba877fa`. 0.4.0 is still to be created, once this milestone is on `main`
+Milestone PRs: 54 (v0.3 completed), 55 (v0.4 created), 58 (v0.4 completed)
+Tag: 0.3.0, on `ba877fa`. 0.4.0, on `9557dce`
 Feature branches merged locally: none; `main` only changes through PRs
 
 ## Session Continuity
 
-Last session: 2026-12-24 09:09
+Last session: 2026-12-24 22:02
 Stopped at: Milestone v0.4 Warning-Free Build complete
-Next action: Merge the milestone PR and tag 0.4.0, then run /paul:discuss-milestone or /paul:milestone
+Next action: Run /paul:discuss-milestone or /paul:milestone
 Resume file: .paul/MILESTONES.md
 
 ---
